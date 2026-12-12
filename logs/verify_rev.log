@@ -1,0 +1,16 @@
+PASS pattern probabilities = direct enumeration
+PASS B has same mu1, mu2
+PASS B attains the never-found bound
+PASS two runs cannot separate A and B (max diff 4.4e-16)
+PASS three runs can (max diff 0.041)
+PASS D_12 identified from conditional patterns + average POD
+PASS escape polynomial
+PASS k = 2: A 0.2013, B 0.2013 within [0.2013, 0.2013] (collapses)
+PASS k = 3: A 0.1373, B 0.1573 within [0.1373, 0.1573]
+PASS k = 5: A 0.0763, B 0.1426 within [0.0763, 0.1426]
+PASS chain bounds = LP over histories (60 cases, max diff 2.2e-16)
+PASS re-detection ratio, population A: 1.1646 vs nu2 1.1649
+PASS re-detection ratio, population B: 1.1645 vs nu2 1.1649
+PASS raw-simulated pattern shares by size band agree for A and B (max diff 0.0018, Monte Carlo noise)
+  flaws seen: A 1235552, B 1235160 of 2,000,000 present (B hides a share never found: 0.142)
+PASS closed-form extremes = LP bounds (100 random cases, max diff 8.9e-08)
