@@ -44,3 +44,61 @@ baseline=app[(app.setting=='default')&(app.marginal_at_nominal==.9)].iloc[0]
 for k,raw in [('year1','truth'),('year2_ind','independent'),('year2_scenario','truth')]:
     assert abs(baseline[k]-1000*curves['curves']['1'][raw][0 if k=='year1' else 1])<1e-11
 print('OK. Two prediction tables, 1,000 moment checks, all 2,240 annual probabilities and baseline sensitivity.')
+
+# Reconcile table counts and independently reconstruct all panel-omission predictions.
+from threshold_test import compute
+from panel_analysis import observations
+src=root/'source'
+inv=pd.read_csv(src/'inventory.csv',dtype={'codes':str})
+a=inv.groupby('table').agg(n=('crack','size'),analysed=('panel','count'),blocks=('panel','nunique'))
+assert a.values.tolist()==[[139,139,43],[90,54,33],[70,58,29],[116,108,31],[18,18,3]]
+assert (inv.codes.eq('---')==inv.panel.isna()).all()
+for tag,expected in [('panel',[51.96010674,123.98008065,156.59466197,373]),
+                     ('merged',[41.52796126,119.23102874,158.00345862,228])]:
+    z=pd.read_csv(src/(tag+'_predictions.csv'))
+    obs=observations(inv.dropna(),wide=(tag=='merged'))
+    idx=['group','panel','crack','method_sequence','band']
+    v=z.merge(obs,on=idx,validate='1:1')
+    assert len(v)==len(obs)==len(z)==1687
+    assert (v.misses.eq(3)==v.all_missed).all() and v.all_missed.sum()==138
+    assert v.groupby(['group','crack']).all_missed.max().sum()==70
+    block=['group','method_sequence','band']
+    def leave_panel_sum(vec):
+        return vec.groupby([v[i] for i in block]).transform('sum')-vec.groupby([v[i] for i in block+['panel']]).transform('sum')
+    n=leave_panel_sum(pd.Series(np.ones(len(v))))
+    assert np.array_equal(n,v.training_cracks)
+    q=leave_panel_sum(v.misses)/(3*n)
+    t=np.maximum(q**2,leave_panel_sum(v.misses*(v.misses-1))/(6*n))
+    np.testing.assert_allclose(q**3,v.independent,atol=1e-10)
+    np.testing.assert_allclose((t*t/q).fillna(0),v.lower,atol=1e-10)
+    np.testing.assert_allclose((t-(q-t)**2/(1-q)).fillna(1),v.upper,atol=1e-10)
+    np.testing.assert_allclose(v[['independent','lower','upper','projected']].sum(),expected,atol=1e-7)
+    if tag=='panel':
+        influence=leave_panel_sum(1/n)
+        np.testing.assert_allclose(v.influence,influence)
+        assert abs(influence[v.group!='stiffened'].max()-13/11)<1e-12
+        h=v.groupby(['group','method_sequence'])[['lower','upper','all_missed']].sum()
+        assert list(h.index[h.all_missed<h.lower])==[('flush','P1'),('flush','P2')]
+        assert (h.all_missed<=h.upper).all()
+        assert abs(((v.all_missed-v.independent)**2).mean()-.06571572)<1e-8
+        assert abs(((v.all_missed-(v.lower+v.upper)/2)**2).mean()-.06277488)<1e-8
+gains=pd.read_csv(src/'weighted_gain.csv').gain
+assert len(gains)==4000
+np.testing.assert_allclose(np.percentile(gains,[2.5,97.5]),[-.00332402,.00459403],atol=1e-8)
+test=compute()
+np.testing.assert_allclose(test,pd.read_csv(src/'test_design.csv'),atol=1e-10)
+assert list(test.critical_count)==[151,160,1434,1522,7074,7520]
+# Verify monotonicity of the two extremal expectations for variable second moments.
+for mean in (.02,.33,.79,.9,.98):
+    second=np.linspace(mean**2,mean,201)
+    left=(mean-second)/(1-mean)
+    right=second/mean
+    for _ in range(10):
+        p=rng.random(8)
+        def risk(m):
+            return np.prod(1-np.asarray(m)[...,None]*p,axis=-1)
+        low=((1-mean)*risk(left)+(mean-left)*risk(1))/(1-left)
+        high=1+(risk(right)-1)*mean/right
+        assert (low<=high+1e-11).all()
+        assert min(np.diff(low).min(),np.diff(high).min())>=-1e-11
+print('OK. Row inventory, holdouts, sensitivity, moment monotonicity and two-stratum tests.')

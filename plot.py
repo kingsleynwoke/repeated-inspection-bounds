@@ -12,7 +12,7 @@ mpl.rcParams.update({'font.size':8.7,'axes.spines.top':False,'axes.spines.right'
                      'xtick.color':'#344555','ytick.color':'#344555'})
 blue,red,ink='#156481','#b04b1c','#1a2636'
 fig,axs=plt.subplots(1,2,figsize=(6.76,2.95),gridspec_kw={'width_ratios':[1.4,1]})
-d=pd.read_csv(root/'loo/original_predictions.csv')
+d=pd.read_csv(root/'source/panel_predictions.csv')
 z=d.groupby(['group','method_sequence'])[['independent','lower','upper','all_missed']].sum()
 idx=[('stiffened',c) for c in ('P1','P2','P3','U1','U2','E1','E2')]+[(g,c) for g in ('crown','flush') for c in ('P1','P2','P3')]
 a=axs[0]
@@ -26,7 +26,7 @@ for y in [5.5,2.5]: a.axhline(y,color='#d1dae0',lw=.7)
 a.set_yticks(range(12,-1,-1),[('Panel' if g=='stiffened' else g.title())+' '+c for g,c in idx],fontsize=7.6)
 a.tick_params(axis='y',length=0)
 a.set_xlabel('All-three misses (count)')
-a.set_title('(a)  Held-out predictions',loc='left',fontsize=9.4,fontweight='bold')
+a.set_title('(a)  Whole panels held out',loc='left',fontsize=9.4,fontweight='bold')
 a.legend(frameon=False,loc='lower right',fontsize=7.4,handlelength=1.05)
 a=axs[1]
 r=(root/'original/app/replication.txt').read_text()
