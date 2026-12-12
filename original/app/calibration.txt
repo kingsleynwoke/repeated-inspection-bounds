@@ -1,0 +1,3 @@
+Calibration null threshold, 10000 replicates 1.0846121130774495
+independent 10000 mean, SD, fraction >1, fraction > threshold 0.9994984661205703 0.05409405054179579 0.5053 0.0538
+population A 10000 mean, SD, fraction >1, fraction > threshold 1.1637396390920187 0.045652347935491985 0.9997 0.9556

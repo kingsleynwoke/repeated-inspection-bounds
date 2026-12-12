@@ -1,0 +1,6 @@
+Independent paths 2700000 seeds 607 to 624. Units per thousand.
+year 1 both mean, MC SE, normal 95% pointwise range [0.9786877 0.0065851 0.9657809 0.9915945]
+year 2 independent mean, MC SE, normal 95% pointwise range [0.3365619 0.0021186 0.3324094 0.3407144]
+year 2 specified moments mean, MC SE, normal 95% pointwise range [1.1612331 0.0059483 1.1495744 1.1728918]
+year 2 coefficient of mu2 mean, MC SE, normal 95% pointwise range [12.765808   0.064973  12.6384609 12.8931552]
+Year 2 critical nu2 at target, keeping mu1 fixed 1.064160401685511
