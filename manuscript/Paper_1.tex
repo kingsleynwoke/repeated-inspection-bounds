@@ -1,0 +1,546 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=19mm,bottom=19mm,headheight=12pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,mathptmx,graphicx,booktabs,array,xcolor,titlesec,fancyhdr,caption,microtype}
+\usepackage{balance}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{205C73}
+\definecolor{ink}{HTML}{172631}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={What repeated inspections reveal about missed flaws and the bounds on failure probability},
+pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
+\fancyhead[R]{\footnotesize\itshape Detection dependence in repeated inspections}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[L]{\footnotesize\itshape Preprint submitted for peer review}\fancyfoot[R]{\small\thepage}\renewcommand{\footrulewidth}{.35pt}}
+\titleformat{\section}{\normalfont\fontsize{11}{12.5}\selectfont\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{.42em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{4pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Fig.}
+\setlength\parindent{1em}
+\setlength\columnsep{6.5mm}
+\setlength\textfloatsep{12pt plus 2pt minus 3pt}
+\setlength\dbltextfloatsep{13pt plus 2pt minus 3pt}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{2.4pt}
+\setlength{\emergencystretch}{1.35em}
+\widowpenalty=7000 \clubpenalty=6500
+
+\usepackage{amssymb,amsthm,mathtools}
+\newcommand{\num}[1]{#1}
+\newcommand{\SI}[2]{#1\,#2}
+\newcommand{\milli}{m}\newcommand{\metre}{m}
+\newcommand{\mega}{M}\newcommand{\pascal}{Pa}
+\newcommand{\percent}{\%}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\pbar}{\bar p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+% Keep isolated syllables and unit symbols out of the column margins.
+\lefthyphenmin=2\relax
+\righthyphenmin=3\relax
+\hyphenpenalty=150
+\doublehyphendemerits=50000
+\finalhyphendemerits=50000
+\brokenpenalty=10000
+\hyphenation{MPa POD EMAT NASA Section}
+\twocolumn[{
+\begingroup\parindent=0pt
+{\raggedright\fontsize{19.5}{22}\selectfont What repeated inspections reveal about missed flaws and the bounds on failure probability\par}
+\vspace{9pt}
+{\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}
+\vspace{5pt}
+{\small\itshape $^{\mathrm{a}}$ Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, Germany\\
+$^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\\
+$^{*}$ Corresponding author: \texttt{chimezienwok@gmail.com} (K.C. Nwokebirinwa); \texttt{dirk.peschka@wias-berlin.de} (D. Peschka)\par}
+\vspace{8pt}\hrule height .45pt\vspace{6pt}
+\begin{minipage}[t]{.247\textwidth}
+{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
+\small\textit{Keywords}\\
+Repeated inspections\\
+Probability of detection\\
+Moment bounds\\
+Structural reliability\\
+Fatigue cracks
+\end{minipage}\hfill
+\begin{minipage}[t]{.713\textwidth}
+{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}
+\fontsize{9.5}{11.15}\selectfont
+Flaws missed on every visit are absent from inspection records. How much can the remaining records tell us about the risk of future misses? We show that one known positive detection probability on a reconstructed flaw path recovers the joint detection probabilities on that path. If a persistent flaw characteristic scales detection and its mean is known, successive inspections identify successive moments. Two distributions with these moments give sharp bounds on failure probability across finite schedules. In a separate check using 377 fatigue crack records from aluminium panels, all three operators missed the crack in 138 of 1,687 observations. Holding out entire panel groups, a model of independent detections predicted 51.96 complete misses. Fitted bounds using paired detections spanned 123.98 to 156.59. The improvement in individual predictions was less certain. In a simulated 36-inch API~5L~X52 hydrogen transmission pipeline driven by a physics-derived frequency-dependent Modified Paris' Law, the first two moments suffice to rule out biennial inspection under the assumed risk criterion where independent detections appear safe, while three moments additionally rule out 18-month and annual schedules. A conditional test shows why a study with enough power to detect dependence may still have modest power to show that a schedule exceeds a risk threshold.
+\end{minipage}
+\par\vspace{7pt}\hrule height .45pt
+\endgroup
+}]
+\thispagestyle{start}
+\section{Introduction}\label{sec:intro}
+The benefit of a second inspection depends on how often it finds flaws missed by the first. Even a well calibrated probability of detection (POD) for a single visit tells us little about this benefit. Two tools can find the same fraction of flaws on each visit while missing very different fractions on both visits. An operator who sees only the reported flaws faces a further difficulty. The records omit precisely the flaws that escaped every inspection.
+
+Work on inspection reliability has long recognised variation between cracks of similar size~\cite{BerensHovey1984,Rummel1975}. Forsyth and Fahr~\cite{Forsyth2000} examined the effect of independence assumptions on repeated inspection. Jung et al.~\cite{Jung2024} studied correlated inspection responses. A persistent difference between flaws can produce dependence even when the operators work separately. For instance, tight closure may make the same crack difficult to detect on every visit.
+
+The missing records resemble the unobserved individuals in capture--recapture studies~\cite{Link2003,Holzmann2006}. Under heterogeneous detection, many populations may account for the same observed patterns. Inspection programmes sometimes have additional information from qualification trials~\cite{MILHDBK1823A,API1163}. Here we ask what becomes identifiable when the mean POD for a specified size is known independently and size changes can be reconstructed.
+
+For a fixed number of exchangeable trials, a binomial mixture determines only finitely many moments of its mixing distribution~\cite{Wood1999}. The classical moment problem gives common extremal distributions for classes of functions with derivatives of fixed sign~\cite{KarlinStudden1966,KreinNudelman1977,Dette2013}. We connect these results to linked records with unequal detection probabilities and unobserved all-miss histories. We show when the same pair of distributions bounds every annual risk in a schedule and how to test a decision threshold with retained flaws.
+
+We examine prediction of joint misses using aluminium panels with known cracks. A separate pipeline simulation illustrates how the information available after two inspections can determine a decision. The simulation uses no parameters fitted to the panels.
+
+\section{Model}
+\label{sec:model}
+
+A structure contains $N$ flaws. Flaw $i$ has a size path $x_i(t)$, which may be a vector such as depth and length, and a latent detectability $V_i$ that does not change over time. Inspections $j = 1, \dots, r$ take place at times $t_1 < \dots < t_r$, and $x_{ij} = x_i(t_j)$ is the size of flaw $i$ at inspection $j$. The hit indicator $H_{ij} \in \{0, 1\}$ records whether inspection $j$ reports flaw $i$. Given $V_i = v$ and the size path, inspection $j$ detects the flaw with probability $h_j(v, x_{ij})$. We write $h$ when the run is clear.
+
+\begin{assumption}[persistent detectability]\label{A:ci}
+Given $V_i$ and the full size path, the hits $H_{i1}, \dots, H_{ir}$ are independent.
+\end{assumption}
+\begin{assumption}[detectability independent of size]\label{A:size}
+$V_i$ is independent of the size path, and the vectors $(V_i,x_i,H_{i1},\dots,H_{ir})$ are independent and identically distributed across flaws.
+\end{assumption}
+\begin{assumption}[known average POD]\label{A:pod}
+The average POD $\pbar_j(x) = \E[h_j(V, x)]$ of each inspection is known.
+\end{assumption}
+\begin{assumption}[linked records with known growth]\label{A:growth}
+Hits on the same flaw in different inspections are linked, and the size path is known once the size at one inspection is known. Sizes are measured without error.
+\end{assumption}
+
+
+Assumption~\ref{A:ci} represents persistent differences such as morphology and orientation. It excludes common changes in instrument response across a run. Under Assumption~\ref{A:size}, size enters the response function but the distribution of $V$ does not vary with the path. A common dependence structure across all sizes requires additional restrictions on $h$.
+
+Assumptions~\ref{A:pod} and~\ref{A:growth} idealise field practice. A nominal detection size alone cannot determine a POD curve. The results below condition on a known curve and a known path. Estimates obtained by substituting uncertain curves or growth rates require separate calibration. The identification argument concerns records collected without intervening removal of flaws. We consider retention after a first hit separately in \mbox{Section}~\ref{sec:est}.
+
+\paragraph{Observation scheme} Only flaws with at least one hit are observed. For each of them the data are the hit pattern $\eta_i = (H_{i1}, \dots, H_{ir})$, which is not all zero, and the sizes at the inspections that found it. The number of flaws $N$ and the distribution $G$ of size paths are unknown.
+
+\paragraph{Joint detection functions} For a set $S \subseteq \{1, \dots, r\}$ of inspections and a size path $x$, let
+\begin{equation}
+D_S(x) = \E\Big[\prod_{j \in S} h_j(V, x_j)\Big], \qquad D_\varnothing = 1,
+\label{eq:DS}
+\end{equation}
+the probability that every inspection in $S$ detects a flaw with path $x$. Then $D_{\{j\}} = \pbar_j(x_j)$. Under independence of inspections, $D_S = \prod_{j\in S}\pbar_j$.
+
+\paragraph{Multiplicative detectability} The main special case is
+\begin{equation}
+h_j(V, x) = M\,p_j(x), \qquad M = m(V) \in [0, 1],
+\label{eq:mult}
+\end{equation}
+where $p_j(x)$ is the base detection probability on run $j$. It tends to one for large flaws. We suppress the run index when all runs use the same response curve. A flaw with $M = 0$ is never found. A flaw with $M = 1$ is found as often as the tool allows. With $\mu_k = \E[M^k]$ and $F$ the distribution of $M$,
+\begin{equation}
+\pbar_j(x) = \mu_1\, p_j(x), \qquad D_S(x) = \mu_{|S|} \prod_{j \in S} p_j(x_j),
+\label{eq:DSmult}
+\end{equation}
+so the ceiling of the average POD for large flaws is $\mu_1 = \lim_{x \to \infty}\pbar(x)$. If $\mu_1=1$, the restriction $M\le1$ implies $M=1$ almost surely. When $\mu_1>0$, the normalised moments
+\begin{equation}
+\nu_k = \frac{\mu_k}{\mu_1^k}, \qquad \nu_2 = 1 + \frac{\operatorname{Var}M}{\mu_1^2} \in \Big[1, \frac{1}{\mu_1}\Big],
+\label{eq:nu}
+\end{equation}
+measure heterogeneity. In particular, $\nu_2 = 1$ if and only if all flaws are equally detectable, which is the independence assumption, and the upper limit follows from $M \le 1$.
+
+\section{Identification from repeated inspections}
+\label{sec:ident}
+
+\begin{theorem}[identification]\label{thm:ident}
+Let Assumptions~\ref{A:ci}--\ref{A:growth} hold.
+\begin{enumerate}
+\item[(a)] For every size path $x$ and hit pattern $\eta$ with hit set $T = \{j : \eta_j = 1\}$,
+\begin{equation}
+\Prob(H = \eta \mid x) = \sum_{S \supseteq T} (-1)^{|S| - |T|} D_S(x).
+\label{eq:incl}
+\end{equation}
+\item[(b)] For almost every supported path $x$ with positive probability of observation, choose any reference run $j$ with $\pbar_j(x_j)>0$. For every nonempty $S$,
+\begin{equation}
+D_S(x)=\pbar_j(x_j)\frac{\Prob(H_S=1\mid\text{seen},x)}
+{\Prob(H_j=1\mid\text{seen},x)}.
+\label{eq:recover}
+\end{equation}
+Here $H_S=1$ means that all runs in $S$ detect the flaw. If one of these runs has zero marginal probability, $D_S=0$.
+\item[(c)] For any fixed $N$ and $G$, the distribution of the observed data depends on the response functions and the distribution of $V$ only through $\{D_S : S \subseteq \{1, \dots, r\}\}$. At the same $N$ and $G$, equal joint detection functions up to order $r$ give identical record laws.
+\end{enumerate}
+\end{theorem}
+
+The reference run need not belong to $S$. Its known marginal recovers the probability that a record appears at all. The equivalence in part (c) holds at common $N$ and $G$. On paths with no chance of observation, conditional records cannot supply a reference marginal.
+
+\begin{corollary}[multiplicative detectability]\label{cor:mult}
+Under Eq.~\eqref{eq:mult}, suppose a positive measure of supported paths has $r$ positive marginals. Linked inspections identify $\nu_k$ for $2\le k\le r$. Recovering $\mu_k$ additionally requires the scale $\mu_1>0$, for example from a known large-flaw ceiling. For two distinct runs with $\pbar_j(x_j)>0$,
+\begin{equation}
+\Prob(H_k = 1 \mid H_j = 1, x) = \nu_2\, \pbar_k(x_k), \qquad k \neq j.
+\label{eq:refind}
+\end{equation}
+\end{corollary}
+
+Higher moments generally remain unidentified. Their feasible values depend on the lower moments. For example, zero variance already determines the entire distribution.
+
+Figure~\ref{fig:identical} shows the content of the corollary. Population A has \SI{70}{\percent} of cracks fully detectable and \SI{30}{\percent} detected at 0.3 times the full rate. Population B has the same first two moments, $\mu_1 = 0.79$ and $\mu_2 = 0.727$, but \SI{14.2}{\percent} of its cracks are never found and the rest have $M = 0.920$. Two inspections produce the same distribution of records for both populations for a common path law and flaw count (Fig.~\ref{fig:identical}b). A third inspection separates them (Fig.~\ref{fig:identical}c). The two populations have different risks. Under repeated inspections with base probabilities bounded away from zero, \SI{14.2}{\percent} of the cracks of B remain undetected, against almost none of A.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_identical.pdf}
+\caption{Two crack populations that two inspections cannot tell apart. (a) Distribution of detectability $M$. In A, \SI{30}{\percent} of cracks are found at 0.3 times the full rate. In B, \SI{14.2}{\percent} are never found. Both have $\E[M] = 0.79$ and $\E[M^2] = 0.727$. (b) Shares of observed cracks found in both runs (solid) and in the first run only (dashed), against depth at the first run. The curves of A (light, wide) and B (dark, narrow) coincide. (c) With three runs they separate. Lognormal base POD with $a_{50} = \SI{1.91}{\milli\metre}$ and $s = 0.4$. Depth grows by \SI{25}{\percent} between runs.}
+\label{fig:identical}
+\end{figure*}
+
+\section{Sharp bounds on failure risk}
+\label{sec:risk}
+
+\subsection{Escape probability}
+
+Consider the multiplicative model and a flaw that, without inspection, would fail at time $t_f$. Detected flaws are repaired. The flaw causes a failure only if it escapes every inspection before $t_f$. With $p_k$ the detection probability of a fully detectable flaw at inspection $k$, the escape probability given $M = m$ is
+\begin{equation}
+w(m) = \prod_{k:\, t_k < t_f}(1 - m\,p_k).
+\label{eq:escape}
+\end{equation}
+The unconditional probability of failure in year $n$ for a randomly selected flaw with random path $X$ and detectability distribution $F$ is
+\begin{equation}
+\begin{gathered}p_n(F) = \int_0^1 \Phi_n(m)\,\dd F(m),\\ \Phi_n(m) = \E_X\big[w(m)\,\one\{n-1 \le t_f < n\}\big],\end{gathered}
+\label{eq:pn}
+\end{equation}
+linear in $F$. Under independence $F$ is a point mass at $\mu_1$.
+
+This probability refers to one initial flaw, without conditioning on survival to year $n$. We assume a finite horizon and a bounded number of inspections. The convention for a tie in Eq.~\eqref{eq:escape} gives failure precedence. For continuous failure times the tie has zero probability.
+
+\begin{lemma}\label{lem:cm}
+$\Phi_n$ satisfies $(-1)^j\Phi_n^{(j)}(m) \ge 0$ on $[0, 1]$ for all $j \ge 0$. The same holds for finite positive mixtures of escape probabilities over flaws, paths, years or schedules.
+\end{lemma}
+
+Each factor $1 - m p_k$ has this property, products preserve it by the Leibniz rule, and expectations preserve it. Equivalently, $u \mapsto \Phi_n(1 - u)$ is absolutely monotone.
+
+\subsection{Extreme populations}
+
+Given a feasible set of moment values $\mu_1, \dots, \mu_r$, the risk can be anything between the minimum and maximum of Eq.~\eqref{eq:pn} over all distributions $F$ on $[0, 1]$ with these moments. This is a moment problem whose solution is known for functions whose derivative of order $r+1$ has constant sign \cite{KarlinStudden1966,KreinNudelman1977}. The extremes are attained at the two principal representations of the moment sequence, which do not depend on the function. Lemma~\ref{lem:cm} gives this sign for every $r$, which leads to the following.
+
+\begin{theorem}[sharp bounds]\label{thm:bounds}
+Let $(\mu_1, \dots, \mu_r)$ be an interior point of the moment space of $[0,1]$. There are two distributions $F_r^+$ and $F_r^-$ with these moments, depending on nothing else, such that for every $F$ with these moments and every positive mixture $\Phi$ of escape probabilities,
+\begin{equation}
+\int \Phi\,\dd F_r^- \;\le\; \int \Phi\,\dd F \;\le\; \int \Phi\,\dd F_r^+ .
+\label{eq:sharp}
+\end{equation}
+$F_r^+$ has an atom at $M = 0$ and $F_r^-$ has none. For the first three orders the extremisers take the following forms.
+\begin{itemize}
+\item For $r = 1$, $F_1^- = \delta_{\mu_1}$ (independence). $F_1^+$ puts $1 - \mu_1$ at $0$ and $\mu_1$ at $1$.
+\item For $r = 2$, $F_2^+$ puts $1 - 1/\nu_2$ at $0$ and $1/\nu_2$ at $\mu_2/\mu_1$. $F_2^-$ puts $(\mu_1 - y)/(1 - y)$ at $1$ and the rest at $y = (\mu_1 - \mu_2)/(1 - \mu_1)$.
+\item For $r = 3$, $F_3^+$ has atoms at $0$, $\xi = (\mu_2 - \mu_3)/(\mu_1 - \mu_2)$ and $1$. $F_3^-$ has two atoms in $(0, 1)$, the roots of $\det\begin{psmallmatrix}1 & \mu_1 & \mu_2\\ \mu_1 & \mu_2 & \mu_3\\ 1 & t & t^2\end{psmallmatrix} = 0$.
+\end{itemize}
+\end{theorem}
+
+The upper representation maximises every annual probability simultaneously. Taking the maximum over years therefore gives the sharp upper bound for the peak annual probability. The same argument applies to the lower representation. Evaluating two populations suffices for the entire horizon.
+
+\begin{corollary}[uncertainty in the second moment]\label{cor:range}
+Fix $0<\mu_1<1$ and suppose $\mu_2$ lies in $[L,U]\subseteq[\mu_1^2,\mu_1]$. The sharp lower risk uses $F_2^-$ at $L$ and the sharp upper risk uses $F_2^+$ at $U$. This also holds for the peak over a finite horizon.
+\end{corollary}
+
+\begin{proof}
+Both two-point laws have fixed mean. As $\mu_2$ increases, the right support point of $F_2^+$ moves right and the left support point of $F_2^-$ moves left. In each family the other endpoint is fixed. For any convex risk function, the expectation is the height at $\mu_1$ of the chord joining its values at the support points. Extending an endpoint can only increase this height, by convexity. Lemma~\ref{lem:cm} supplies convexity for each annual risk. The endpoint laws are feasible, including their degenerate limits, and attain the bounds simultaneously.
+\end{proof}
+
+\begin{corollary}[independence is the optimistic case]\label{cor:ind}
+Among multiplicative models with given mean, independence minimises failure probability. A maximiser assigns probability $1-\mu_1$ to zero and the rest to one. If the second moment is also fixed with $\nu_2>1$, the constrained minimum is strictly greater than the independent value for a risk functional assigning positive weight to paths with at least two inspections having $p_k>0$ before failure. With at most one effective inspection all distributions of the same mean tie.
+\end{corollary}
+
+The first part is Jensen's inequality for the convex function $w$, and makes precise the observation of Forsyth and Fahr \cite{Forsyth2000}.
+
+\begin{corollary}[never-found flaws]\label{cor:never}
+The largest share of flaws that are never found, $\Prob(M = 0)$, consistent with $\mu_1, \dots, \mu_r$ equals the atom of $F_r^+$ at zero. For $r = 2$ it is
+\begin{equation}
+\Prob(M = 0) \le 1 - \frac{1}{\nu_2} = 1 - \frac{\mu_1^2}{\mu_2}.
+\label{eq:never}
+\end{equation}
+\end{corollary}
+
+Equation~\eqref{eq:never} is the Cauchy--Schwarz inequality $\mu_1^2 = \E[M\one\{M>0\}]^2 \le \mu_2\,\Prob(M > 0)$, the same argument that underlies Chao's lower bound for the number of unseen animals \cite{Chao1987}. Here it bounds the share of flaws that no number of repetitions of the same inspection will find.
+
+\begin{remark}[exact risk for up to $r$ inspections]
+For a flaw that meets at most $r$ inspections before failure, $w(m)$ is a polynomial of degree at most $r$ and its expectation is a combination of $\mu_1, \dots, \mu_r$. The bounds then coincide.
+\end{remark}
+
+Figure~\ref{fig:bounds} illustrates Theorem~\ref{thm:bounds} for a population with detectability $M \sim \mathrm{Beta}(3, 0.8)$, an intermediate case with no atoms, and a fully detectable crack detected with probability 0.8 at each inspection. After ten inspections, independence predicts an escape probability of $4.6\times10^{-5}$, while the true value is $4.9\times10^{-3}$. The average POD alone allows anything from $4.6\times10^{-5}$ to $0.21$. Two runs narrow this to $[5.5\times10^{-4}, 5.3\times10^{-2}]$ and three runs to $[2.1\times10^{-3}, 2.0\times10^{-2}]$. With $K$ inspections the band collapses for $r \ge K$. The never-found share of this population is zero, and Eq.~\eqref{eq:never} allows up to \SI{5.3}{\percent} from two runs and \SI{2.0}{\percent} from three.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig2_bounds.pdf}
+\caption{Probability that a crack escapes $K$ inspections, each detecting a fully detectable crack with probability 0.8, for detectability $M \sim \mathrm{Beta}(3, 0.8)$ ($\mu_1 = 0.79$). The bands show the range consistent with the average POD only, with two runs ($\nu_2$) and with three runs ($\nu_2$, $\nu_3$). Solid and dotted lines indicate upper and lower bounds. The lower end of the average-only band is the independent result.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection{General detection functions}
+
+
+For a fixed size path, suppose complete joint probability tables are given for overlapping windows of $k$ consecutive runs out of $m$. Assume adjacent tables agree on their overlap. Write $b_j$ for the probability of missing the entire window starting at $j$, and $c_j$ for the probability of missing the $k-1$ runs shared with the next window. For $J=m-k+1$ the sharp range over unrestricted joint histories consistent with these tables is
+\begin{equation}
+\Big[\max\Big\{0,\ \sum_{j=1}^{J} b_j - \sum_{j=1}^{J-1} c_j\Big\},\ \ \min_{j \le J} b_j\Big],
+\label{eq:windowbounds}
+\end{equation}
+as shown in Appendix~\ref{app:proofs}. These bounds concern the joint tables alone~\cite{Hailperin1965,Hunter1976}. Restricting all runs to a common latent response law can narrow the range. For example, two identical exposures with random conditional hit probability $h$ have joint miss probability $\E[(1-h)^2]\ge(1-\E h)^2$.
+
+\section{Estimation from two runs}\label{sec:est}
+\subsection{Retention and choice of denominator}
+Let $A_i$ indicate that flaw $i$ remains available for the second inspection. Define $H_{ij}$ as the potential detection if the flaw is present and $b_{ij}=\pbar_j(x_{ij})$. With a positive denominator, the forward estimator is
+\begin{equation}
+R_F=\frac{\sum_i A_i H_{i1}H_{i2}}{\sum_i A_i H_{i1}b_{i2}}.\label{eq:R}
+\end{equation}
+For retained first-run hits, assume retention is conditionally independent of the second hit given the path and first hit. Equation~\eqref{eq:refind} then gives the same factor $\nu_2$ in the conditional expectation of each numerator term. The law of large numbers yields consistency if the mean denominator is positive and the retention decisions are independent across flaws. Repairing all detected flaws removes the sample needed to estimate $R_F$.
+
+When both runs cover the full population we can also use
+\begin{equation}
+R_S=\frac{2\sum_i H_{i1}H_{i2}}
+{\sum_i(H_{i1}b_{i2}+H_{i2}b_{i1})}.
+\end{equation}
+Both estimators use records observed at least once. Consistency does not imply that a value slightly above one establishes dependence.
+
+\subsection{Testing a specified level of dependence}
+Suppose the first run defines the cohort before the second run takes place. Condition on the set $I$ of retained first-run hits and their paths. Assume the pairs of hit histories and retention decisions are independent across flaws, with retention as above. Write $T=\sum_{i\in I}H_{i2}$. By Eq.~\eqref{eq:refind}, $T$ has a Poisson binomial distribution~\cite{Hong2013}. At a proposed value $v$ of $\nu_2$, its probability generating function is
+\begin{equation}
+G_v(z)=\prod_{i\in I}(1-vb_{i2}+vb_{i2}z).
+\label{eq:test}
+\end{equation}
+For $1\le v\le1/\mu_1$, each factor describes a valid Bernoulli trial since $b_{i2}\le\mu_1$. To test $\nu_2\le v$ at level $\alpha$, reject when $\Pr_v(T\ge T_{\rm obs})\le\alpha$. The upper tail increases with $v$, as seen by writing each hit as $\mathbf 1\{U_i\le vb_{i2}\}$ with independent uniform $U_i$. Thus the boundary gives the largest null rejection probability. Discreteness can make the test conservative.
+
+The infimum of the values retained by these tests gives a one-sided lower confidence limit when the retained set is nonempty. With a fixed mean, Corollary~\ref{cor:range} converts that limit to a lower bound on risk by multiplying it by $\mu_1^2$ before evaluating $F_2^-$. This inference conditions on known response curves and paths. If no candidate survives inversion, the assumed model is rejected. The following simulation uses a different sampling rule.
+
+\subsection{Calibration under a matched null model}
+We simulated depths $a=2\exp(0.5Z)$~mm for standard normal $Z$. The second depth was $1.25a$. We used the base curve $p(a)=\Phi[\ln(a/1.91)/0.4]$, where $\Phi$ is the standard normal distribution function and $a$ is in millimetres. Population A of Fig.~\ref{fig:identical} has $\mu_1=0.79$. Under the null, every multiplier equals 0.79. Both populations have the same size-dependent marginal POD. Each sample contains the first 200 flaws seen at least once, with exact sizing and no repairs.
+
+We estimated the 95th percentile of $R_S$ from 10,000 null samples, then used independent sets of 10,000 samples from each population for assessment. With the rule $R_S>1$, the null rejection rate was 50.53\% and the rejection rate for A was 99.97\%. With the estimated cutoff 1.08461 these rates were 5.38\% and 95.56\%. Figure~\ref{fig:cal}a shows the overlap between the two distributions. The cutoff depends on the design, sample size and mean curve.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.98\linewidth]{figs/calibration.pdf}
+\caption{Calibration and growth uncertainty. (a) Distributions of $R_S$ in two evaluation samples of 10,000 replicates each. Each replicate contains 200 observed flaws. The vertical line marks the cutoff estimated from a separate sample under independence. (b) Population limits when the true increase in depth is 25\%. The two estimators agree at the true growth factor.}\label{fig:cal}
+\end{figure*}
+
+\subsection{Growth error}
+We used 100-point Gauss--Hermite quadrature over $Z$ to evaluate the population ratios when the assumed depth factor differs from 1.25. For the forward calculation the denominator per flaw is $\E[b(a)b(ga)]$, where $g$ is the assumed factor and $b=0.79p$. The reverse calculation uses $\E[b(1.25a)b(1.25a/g)]$. Their average gives the symmetric denominator. Both ratios use the same joint hit probability $0.727\,\E[p(a)p(1.25a)]$.
+
+At the true factor both population ratios are 1.165. Assuming no growth gives 1.353 forward and 1.135 symmetric. Assuming a factor of 1.40 gives 1.106 and 1.200, respectively. The estimators respond in opposite directions to a change in assumed growth (Fig.~\ref{fig:cal}b). A measured ratio below one could also arise from sampling error, missed matches or a poorly calibrated POD curve.
+
+\section{Repeated inspections of fatigue cracks}\label{sec:data}
+\subsection{Source records and unit of analysis}
+Rummel et al.~\cite{Rummel1975} studied aluminium specimens containing known fatigue cracks. Their tables include cracks missed by all operators. This permits a check of joint miss predictions using known outcomes. It does not test recovery of missing histories from truncated field records.
+
+The report lists 146 stiffened-panel cracks in its summary. Table III-3 contains 143 distinct crack numbers, with 45, 96 and 134 absent from the sequence 1--146. Four further numbers (39, 64, 72 and 116) have dimensions but no row in Table III-4. The report describes four flaws lost during fracture examination without assigning numbers to them. We use the 139 rows in Table III-4. We include all three penetrant sequences and the first two ultrasonic and eddy-current sequences. In the third sequence, each of the latter two methods used a shared recording.
+
+For welded specimens, the summary gives 293 cracks. We counted 294 distinct numbers across Tables V-6 to V-9, with 90, 70, 116 and 18 rows, respectively. The report defines \mbox{$-0$} on page V-16 as no observation. All three penetrant entries carry this code in 36, 12, 8 and 0 rows, respectively. The remaining 238 rows comprise 112 crown and 126 flush welds. We could not resolve the one-row difference from the summary. We therefore report counts of identified records and make no inference about the excluded rows.
+
+An observation combines a crack, a method and a sequence. A complete miss means that all three operators missed the crack. Counting an ambiguous entry as zero misses (\mbox{Section}~\ref{sec:transcription}), the 973 stiffened-panel observations yielded 107 complete misses on 48 cracks. The 714 welded observations yielded 31 on 22 cracks. Thus 138 complete misses involved 70 of 377 crack records.
+
+\subsection{Prediction for a held-out panel}
+
+Within a configuration, method, sequence and length band, write $K$ for the number of hits by three operators. Assume $K\mid h\sim\mathrm{Binomial}(3,h)$, allowing $h$ to vary across cracks. The first two hit moments can be estimated by averaging $K/3$ and $K(K-1)/6$. Operators with different individual response curves could violate this exchangeable model.
+
+Using Tables III-3 and V-2 to V-5, we grouped cracks by the numerical part of the panel number within each source table. This keeps positions on one panel together and conservatively combines labels differing only in suffix. The 139 groups comprised 43 stiffened, 62 crown and 34 flush groups. We removed every observation in a group before predicting any of its outcomes. A group is a unit of analysis. Distinct labels do not establish physical independence.
+
+The original length bands have edges at 0.10, 0.13, 0.16, 0.18, 0.21 and 0.30~in for stiffened panels and 0.08, 0.13, 0.25 and 0.45~in for welds. A value on an edge enters the higher band. Each prediction used 6 to 36 cracks from other groups. The bands were chosen in an earlier analysis of the same experiment, so the comparison is internal.
+
+Let $p$ and $s$ be the estimated first and second hit moments. Set $s$ to the nearest point of $[p^2,p]$ when required. For $X=1-h$, the resulting miss moments are $q=1-p$ and $t=1-2p+s$. Applying Cauchy--Schwarz under the weights $X$ and $1-X$, respectively, gives $t^2\le q\E[X^3]$ and $(q-t)^2\le(1-q)(t-\E[X^3])$. Hence the fitted limits for the triple miss probability are
+\begin{equation}
+\frac{t^2}{q}\ \le\ \E[X^3]\ \le\
+t-\frac{(q-t)^2}{1-q}.\label{eq:three}
+\end{equation}
+At $q=0$ or $1$ the distribution is degenerate. For interior moments the two-point distributions in Theorem~\ref{thm:bounds} attain the limits. Independence within a band gives $q^3$. All three expressions use the same training cracks.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.98\linewidth]{figs/evidence.pdf}
+\caption{(a) Counts of all-three misses compared with predictions that omit the entire panel group. Each bar spans fitted bounds on an expected count. P, U and E denote penetrant, ultrasonic and eddy current. The numeral denotes the sequence. (b) Separate simulated 36-inch API~5L~X52 hydrogen pipeline example under biennial inspection ($\Delta = 2$~y) at daily demand cycling. The shaded band spans the sharp two-moment peak-risk bounds $[F_2^-, F_2^+]$ of Theorem~\ref{thm:bounds} and Corollary~\ref{cor:range} at fixed $\mu_1 = 0.90$; the sharp lower bound crosses the target of 1 per 1,000 flaws at $\nu_2 \simeq 1.0559$.}\label{fig:emp}
+\end{figure*}
+
+\subsection{Aggregate agreement and individual discrepancies}
+Independence gave 51.96 expected complete misses, compared with 138 observed. The fitted endpoints summed to 123.98 and 156.59 (Table~\ref{tab:cv}). Projection affected 373 held-out predictions. These sums describe expected counts under separately fitted moment constraints. They give no coverage guarantee for realised counts. The lower endpoints exceeded the observed totals in two of thirteen sequences, both on flush welds (0.006 versus 0 and 2.30 versus 2 in sequences 1 and 2, respectively).
+
+As a check, omitting only the evaluated crack gave an independent prediction of 52.64 and fitted endpoints of 124.13 and 156.91. In that comparison the first eddy-current count also fell just below the lower endpoint (19 versus 19.06). Holding out the full panel moved that endpoint to 18.88.
+
+\begin{table}[!tb]\footnotesize
+\caption{All-three misses with each panel group held out in turn. The last column counts held-out predictions for which the estimated second moment required projection.}\label{tab:cv}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Group & Observed & Independent & Lower & Upper & Adjusted\\\midrule
+Stiffened &107&45.64&95.68&118.08&202\\
+Crown &25&5.76&22.57&30.12&47\\
+Flush &6&0.56&5.73&8.40&124\\\midrule
+All &138&51.96&123.98&156.59&373\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Prediction error and sensitivity}
+For each binary outcome we compared the squared error of the independence prediction with that of the midpoint of the fitted bounds. The mean errors (Brier scores) were 0.06572 and 0.06277, respectively. The midpoint is a scoring convention. The moments alone do not favour it over other points in the interval.
+
+We repeated the fit and evaluation 4,000 times, assigning each panel group an independent exponential weight of mean one. The same weight applied to every crack, band and sequence of that group. We used weighted means for training and scoring, always excluding the evaluated group from training. The central 95\% of the differences in Brier scores (independent minus midpoint) ranged from $-0.00332$ to $0.00459$. This sensitivity analysis shows that the direction of the small individual improvement depends on the weight given to particular panels.
+
+With wider bands, retaining only edges 0.13 and 0.21~in for stiffened panels and 0.13 and 0.45~in for welds, independence gave 41.53 and the fitted limits were 119.23 and 158.00. Mixing sizes can increase apparent dependence if the mean response varies within a band.
+
+\subsection{Sensitivity to transcription}\label{sec:transcription}
+In Table~III-4 of the scanned report, the third penetrant entry for crack~136 carries a stroke preceding zero that resembles the missing-observation code defined in Section~V, although the stiffened-panel key on page~III-20 does not define that code. Retaining the primary transcription of zero misses gives 138 complete misses in 1,687 observations; omitting crack~136 P3 leaves 138 complete misses in 1,686 observations, an independent prediction of 52.02 and fitted limits of 123.99 to 156.58. Simultaneously omitting three further cells with faint or worn print marks in the original scan (crack~93 P2 in Table~III-4, crack~38 P2 in Table~V-6, and crack~538 P2 in Table~V-8) leaves 138 complete misses in 1,683 observations, an independent prediction of 52.13 and fitted limits of 123.94 to 156.48.
+
+To provide a general robustness guarantee against any residual transcription errors in the welded tables, we bounded the worst-case effect of recoding any four welded miss counts arbitrarily between 0 and 3 while keeping lengths and panel groups fixed. A change to one count shifts the training mean miss probability by at most $1/n_j$ for each affected prediction $j$ trained on $n_j$ cracks. Since $|d(q^3)/dq|\le3$, its effect on the total independent prediction is at most $3\sum_j 1/n_j$. The largest such sum over welded cells was $13/11$. Even four worst-case substitutions can reduce the observed excess over independence by at most $4+12(13/11)<18.19$, compared with an observed excess of 86.04. This bound concerns the aggregate discrepancy alone.
+
+\section{A simulated hydrogen pipeline decision}\label{sec:app}
+\subsection{Failure and detection models}
+To isolate the decision impact of detection dependence independently of a separate rolling-window scheduling study~\cite{NwokebirinwaPaper3}, we evaluate the 36-inch API~5L~X52 hydrogen transmission pipeline benchmarked in our coupled phase-field fatigue study~\cite{NwokebirinwaPaper6}. No linked pipeline inspection data enter the calculation.
+
+The example considers one external axial semi-elliptical surface flaw in an API~5L~X52 pipe of outside diameter $D = 914$~mm and wall thickness $t = 11.0$~mm, operating at maximum pressure $p_{\max} = 5.5$~MPa (hoop stress $\sigma_{\max} = p_{\max}D/(2t) = 228.5$~MPa, or $0.60\,\mathrm{SMYS}$ for $\mathrm{SMYS} = 380$~MPa) and load ratio $R = 0.5$. The baseline schedule experiences one daily demand pressure cycle ($365$~cycles/year, $f = 1.16\times 10^{-5}$~Hz). Independent lognormal variables describe initial depth $a_0$, initial aspect ratio $c_0/a_0$, growth-rate scatter multiplier $X_C$, fracture toughness $K_{\mathrm{mat}}$, and yield strength $\sigma_y$. Their medians are respectively 2~mm, 5, 1, $100\,\mathrm{MPa}\sqrt{\mathrm m}$ and 415~MPa (with ultimate-to-yield ratio $460/380$), and their natural-log standard deviations are 0.40, 0.30, 0.35, 0.15 and 0.05.
+
+Depth and half-length advance along their respective stress-intensity ranges using the closed-form, frequency-dependent Modified Paris' Law distilled from chemo-elastoplastic phase-field simulations in Ref.~\cite{NwokebirinwaPaper6}:
+\begin{equation}
+\frac{\dd a}{\dd N} = X_C\,C_{\mathrm{piv}}(\Pi)\left(\frac{\Delta K}{\Delta K_0}\right)^{m_{\mathrm{eff}}(\Pi)},
+\quad
+\Pi(\Delta K, f) = \frac{D_L}{f\,r_p(\Delta K)^2},
+\label{eq:modparis}
+\end{equation}
+with $\Delta K_0 = 18.0\,\mathrm{MPa}\sqrt{\mathrm m}$, lattice diffusivity $D_L = 1.27\times 10^{-2}$~mm$^2$/s, $r_p = (\Delta K/(2\sigma_{y0}))^2/(3\pi)$ ($\sigma_{y0} = 380$~MPa), Hill transition $s(\Pi) = \Pi^k/(\Pi^k + \Pi_c^k)$ ($\Pi_c = 2.222$, $k = 0.450$), $\log_{10} C_{\mathrm{piv}}(\Pi) = -4.109 + 1.136\,s(\Pi)$ (mm/cycle), and analytical chain-rule exponent $m_{\mathrm{eff}}(\Pi) = 1.944 + 0.216\,s(\Pi) - 1.98\ln(10)(1.136)(0.450)\,s(\Pi)[1-s(\Pi)]$. At daily cycling ($f = 1.16\times 10^{-5}$~Hz), $\Pi \gg \Pi_c$ lies deeply in the length-scale-invariant hydrogen-saturated plateau~\cite{NwokebirinwaPaper6}; faster intraday and operational frequencies enter the sensitivity study below alongside the frequency-independent ASME~B31.12 / Code Case~2938 master curve~\cite{SanMarchi2019PVP}. Stress-intensity factors use the Newman--Raju surface-crack solution with a Folias bulging multiplier, and failure occurs at the first exit from the BS~7910 Option~1 failure assessment diagram~\cite{BS7910} or at $a = 0.8t$, whichever occurs first. The code integrates in 400 equal increments of log depth via Heun's method; flaws already beyond a limit at baseline are assigned one cycle to failure, and all detected flaws undergo immediate effective repair.
+
+Inspections start at time zero. Using the published electromagnetic acoustic transducer (EMAT) specification~\cite{ROSEN2021} for $t = 11.0$~mm gives nominal depth $a_* = \max(1\,\text{mm}, 0.20\,t) = 2.20$~mm and surface length $L_* = 40$~mm. With depth $a$ and length $2c$ in millimetres, define
+\begin{equation}
+\begin{split}
+p(a,2c)&=\Phi\left(\frac{\ln(a/2.20)}{0.4}+z\right)\\
+&\quad{}\times\Phi\left(\frac{\ln(2c/40)}{0.4}+z\right).
+\end{split}
+\end{equation}
+We set $z = 1.2816$ and $\mu_1 = 0.90$. Each factor is about 0.90 at its nominal dimension, giving an average detection probability of approximately $0.9^3 = 0.729$ at $(a_*, L_*)$. This product is an assumption about the response surface; nominal dimensions alone do not establish it.
+
+\subsection{Different populations with the same two-run records}
+In the simulated population, 68\% of flaws have $M=1$, 24\% have $M=0.90$ and 8\% have $M=0.05$. Thus $\mu_1=0.90$, $\mu_2=0.8746$ and $\mu_3=0.85497$. The last subgroup is specified in advance. The same two moments arise if approximately 13.405\% of the population has $M=0.254$ and the rest has $M=1$. They also arise if approximately 7.386\% has $M=0$ and the rest has $M=0.97178$. These are the lower and upper representations of Theorem~\ref{thm:bounds}. Neither contains the assumed 8\% subgroup.
+
+\begin{table*}[!t]
+\centering
+\caption{Simulated failure probabilities per initial flaw over 40 years on the 36-inch API~5L~X52 pipeline (daily demand cycling, 250,000 paths) for inspection interval $\Delta$. Ranges are the sharp bounds of Theorem~\ref{thm:bounds} given the average POD only and the first two or three specified moments. Bold entries mark a peak above the illustrative target of $1.0\times 10^{-3}$ for every compatible population when independence gives a peak below it.}
+\label{tab:app}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+$\Delta$ (y) & Independent & Scenario & Mean only & Two moments & Three moments \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Peak annual failure probability ($\times 10^{-3}$)}}\\
+0.5 & 0.134 & 0.788 & 0.134 to 2.691 & 0.195 to 1.988 & 0.566 to 1.808\\
+1 & 0.223 & 1.306 & 0.223 to 2.728 & 0.398 to 2.032 & \textbf{1.126 to 1.857}\\
+1.5 & 0.369 & 1.673 & 0.369 to 2.843 & 0.845 to 2.163 & \textbf{1.548 to 1.999}\\
+2 & 0.771 & 2.073 & 0.771 to 3.072 & \textbf{1.387 to 2.416} & \textbf{1.990 to 2.267}\\
+3 & 1.822 & 2.996 & 1.822 to 3.737 & 2.552 to 3.185 & 2.958 to 3.078\\
+4 & 2.847 & 4.056 & 2.847 to 4.654 & 3.759 to 4.170 & 4.039 to 4.091\\
+5 & 4.257 & 5.278 & 4.257 to 5.753 & 5.091 to 5.349 & 5.270 to 5.294\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Probability of failure within 40 years ($\times 10^{-3}$)}}\\
+0.5 & 0.266 & 24.143 & 0.266 to 75.788 & 3.010 to 56.043 & 18.156 to 50.986\\
+1 & 2.408 & 38.594 & 2.408 to 76.986 & 12.809 to 57.455 & 33.966 to 52.597\\
+1.5 & 7.760 & 48.602 & 7.760 to 80.341 & 25.375 to 61.277 & 45.460 to 56.778\\
+2 & 15.983 & 58.258 & 15.983 to 85.778 & 38.851 to 67.374 & 56.137 to 63.326\\
+3 & 37.736 & 78.732 & 37.736 to 100.760 & 65.917 to 83.990 & 77.736 to 80.885\\
+4 & 63.569 & 101.075 & 63.569 to 119.301 & 92.711 to 104.335 & 100.592 to 102.056\\
+5 & 90.201 & 123.678 & 90.201 to 138.998 & 118.161 to 125.786 & 123.438 to 124.145\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{A decision based on two moments}
+Under biennial inspection ($\Delta = 2$~y), by Theorem~\ref{thm:bounds} and Corollary~\ref{cor:range}, the sharp lower bound on peak annual failure probability over the 40-year horizon is attained simultaneously by $F_2^-(\nu_2)$ and increases monotonically with $\nu_2$ at fixed $\mu_1 = 0.90$ (Fig.~\ref{fig:emp}b). Whenever that sharp lower bound exceeds the target, every detectability distribution matching $(\mu_1, \mu_2)$ fails the criterion, without identifying the population or any higher moments.
+
+An independent replication using 1,000,000 fresh simulated paths (ten batches of 100,000 paths) gave peak annual probabilities per 1,000 initial flaws of $0.7285 \pm 0.0096$ under independence (below the illustrative target of 1.0), whereas at the specified moments ($\nu_2 = 0.8746/0.81 \simeq 1.07975$) the sharp two-moment lower bound reached $1.3793 \pm 0.0156$, with scenario peak $2.0596 \pm 0.0084$ and sharp upper bound $2.4016 \pm 0.0082$. Here and below, uncertainties denote one Monte Carlo standard error across replicate batches (or paths). The sharp lower bound $F_2^-$ crosses the target of one failure per 1,000 initial flaws per year at $\nu_2^* \simeq 1.0559 \pm 0.0016$ (Fig.~\ref{fig:emp}b). Because $1.07975$ exceeds this crossing, biennial inspection is ruled out for every compatible distribution. The crossing concerns the population quantity $\nu_2$; the cutoff 1.08461 in \mbox{Section}~\ref{sec:est} concerns a sampling distribution under another design and plays no role in the pipeline calculation.
+
+\subsection{Power to detect a threshold crossing}
+Consider a hypothetical qualification study with equal numbers of retained first-run hits at second-run marginal PODs of 0.60 and 0.80. We applied Eq.~\eqref{eq:test} at the 5\% level, first to independence ($\nu_2 \le 1$) and then to the simulated biennial threshold ($\nu_2 \le 1.0559$). We held the threshold fixed and used the scenario value $\nu_2 = 0.8746/0.81$ as the alternative.
+
+With 200 retained hits, rejection required at least 151 redetections for independence and 159 for the threshold. The corresponding powers were 55.0\% and 10.5\%. At 2,000 retained hits the powers were above 99.9\% and 54.8\%, respectively (critical counts 1,434 and 1,510). At 10,000 retained hits the threshold test reached 99.0\% power (critical counts 7,074 and 7,462). These are conditional calculations for two specified response levels. They illustrate how the smaller gap between the scenario and the decision threshold can dominate study design. The sample sizes count retained first-run hits, not all flaws inspected.
+
+\subsection{Longer horizons, third-moment sharpening and sensitivity}
+For the full 40-year matrix we used the same 250,000 sampled paths across all seven schedules. The simulated 40-year failure probability without inspection was 0.7572. Table~\ref{tab:app} shows how successive moments progressively resolve schedule feasibility. Under independence, every interval up to $\Delta = 2$~y appears to satisfy the target of 1.0 per 1,000 flaws. Two moments rule out biennial inspection ($\Delta = 2$~y: sharp lower bound 1.387), while leaving 18-month ($\Delta = 1.5$~y: 0.845 to 2.163) and annual ($\Delta = 1$~y: 0.398 to 2.032) schedules inconclusive. Adding the third moment rules out both 18-month (1.548 to 1.999) and annual (1.126 to 1.857) inspection for every compatible population, illustrating when a third linked inspection changes a schedule decision.
+
+With half-yearly inspection ($\Delta = 0.5$~y), the scenario peak was $0.788 \pm 0.010$ per 1,000 (Year~15), below the target, yet even three moments span 0.566 to 1.808 because a never-found atom remains feasible. Across the 40-year horizon, the cumulative scenario probability was 90.75 times the independent value for half-yearly inspection, 16.03 times for annual, 3.64 times for biennial, and 1.37 times for five-yearly inspection.
+
+Table~\ref{tab:sens} varies growth kinetics, detection response, and wall-depth cutoff one at a time on the same 250,000 draws for biennial inspection ($\Delta = 2$~y). Under the frequency-independent ASME~Code Case~2938 upper-bound curve~\cite{SanMarchi2019PVP}, biennial inspection fails in Year~2 even under independence ($2.308 \pm 0.037$). Replacing it with the physics-derived Modified Paris' Law~\cite{NwokebirinwaPaper6} restores apparent safety under independence across all three operational frequencies, but persistent detection heterogeneity ($\nu_2 = 1.07975$) still rules out biennial inspection under both daily ($1.16\times 10^{-5}$~Hz) and intraday ($0.01$~Hz) cycling. Only under faster operational cycling ($0.1$~Hz, where hydrogen diffusion partially starves the crack tip) or higher nominal detection ($\Phi(z) = 0.95$) does the critical threshold $\nu_2^*$ rise above the scenario value. Conversely, lowering $\Phi(z)$ to 0.85 or tightening the depth cutoff to 70\% wall causes biennial inspection to fail even under independence. Thus fracture-kinetics modelling and repeated-inspection dependence jointly determine schedule feasibility.
+
+\begin{table}[!tb]\footnotesize
+\caption{Biennial schedule ($\Delta = 2$~y) sensitivity per 1,000 initial flaws (250,000 shared draws). Entries give peak annual failure probability and one simulation standard error, together with the critical $\nu_2^*$ at which $F_2^-$ crosses 1.0 (dash indicates failure already under independence).}\label{tab:sens}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Change & Independent & Lower ($F_2^-$) & Scenario & $\nu_2^*$\\\midrule
+Baseline ($1.16\times 10^{-5}$~Hz) & $0.771\pm0.023$ & $1.387\pm0.028$ & $2.073\pm0.030$ & $1.0519$\\
+Intraday ($0.01$~Hz) & $0.503\pm0.018$ & $1.079\pm0.023$ & $1.828\pm0.027$ & $1.0761$\\
+Fast cycling ($0.1$~Hz) & $0.251\pm0.012$ & $0.631\pm0.016$ & $1.370\pm0.021$ & $1.0933$\\
+ASME Code Case 2938 & $2.308\pm0.037$ & $2.308\pm0.037$ & $2.308\pm0.037$ & ---\\
+$\Phi(z)=0.85$ & $1.577\pm0.040$ & $2.224\pm0.044$ & $2.729\pm0.045$ & ---\\
+$\Phi(z)=0.95$ & $0.279\pm0.011$ & $0.767\pm0.012$ & $1.655\pm0.021$ & $1.0866$\\
+70\% wall depth & $1.368\pm0.037$ & $2.019\pm0.041$ & $2.594\pm0.040$ & ---\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Discussion}\label{sec:disc}
+The distinction between two questions matters for inspection planning. How many flaws are effectively undetectable? Can the inspection schedule meet a specified target? In the pipeline example, identical pairs of hit records allow the never-detected share to range from zero to 7.386\%, yet every compatible population exceeds the illustrative target under biennial inspection, and adding the third moment rules out 18-month and annual schedules as well. The conclusions follow directly from Theorem~\ref{thm:bounds} and Corollary~\ref{cor:range} without assuming a parametric mixing distribution.
+
+The aluminium data show an excess of complete misses relative to a simple independence calculation. Several mechanisms could contribute. Within a band, shorter flaws may have lower detection probabilities even in the absence of an additional persistent characteristic. Operators may differ in sensitivity. Several cracks may share surface preparation or specimen conditions. The working mixture model cannot distinguish these mechanisms. In particular, the panel results give no basis for assuming that a single multiplier distribution applies across pipeline crack sizes.
+
+A field test would require a calibrated detection curve over the relevant sizes, linked observations, documented repairs and an assessment of measurement and matching error. A lower uncertainty limit on $\nu_2$ above a decision threshold would be more informative than a point estimate alone. The crossing itself depends on the growth model, limiting state, initial flaw distribution and mean POD. Its uncertainty would also have to be propagated. Estimating moments from one set of field records and checking predicted misses on independently characterised flaws would test transfer more directly.
+
+The bounds use a shared multiplicative response, stable detectability and a specified path distribution. If response changes with surface preparation, tool type or loading, moments inferred in one setting may have little relevance in another. Where no common multiplier can be justified, joint probabilities for observed windows still constrain escape within those windows. Extrapolation beyond them requires explicit assumptions.
+
+\section{Conclusions}
+For paths with a positive known reference marginal, linked records recover the joint detection probabilities for the inspections performed. A known mean multiplier converts normalised moments into raw moments. Under the multiplicative model the corresponding principal representations bound failure risk simultaneously for finite schedules and years.
+
+The three operators jointly missed a crack in 138 of 1,687 observations under the primary coding. Holding out panel groups gave an expected count of 51.96 under independence. The fitted bounds based on pairs included the aggregate count, although two sequence totals fell below their lower endpoints. The small gain in individual prediction accuracy changed sign under panel reweighting.
+
+The pipeline calculation shows when finitely many moments can decide a risk question without identifying the underlying population. On the 36-inch API~5L~X52 pipeline driven by a physics-derived Modified Paris' Law, two moments suffice to rule out biennial inspection even though independent detections appear safe, and three moments additionally rule out 18-month and annual schedules. A conditional test for retained flaws shows that detecting dependence can require far fewer records than establishing a decision-threshold crossing. Field application requires calibrated response curves, linked observations and a validated model of the operating conditions.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Theorem~\ref{thm:ident}} (a) Given $V = v$ and the path $x$, Assumption~\ref{A:ci} gives
+\begin{align*}
+\Prob(H = \eta \mid v, x) &= \prod_{j \in T} h_j(v, x_j) \prod_{j \notin T}\big(1 - h_j(v, x_j)\big)\\
+&= \sum_{U \subseteq T^c} (-1)^{|U|} \prod_{j \in T \cup U} h_j(v, x_j).
+\end{align*}
+Taking the expectation over $V$, which by Assumption~\ref{A:size} does not depend on $x$, and writing $S = T \cup U$ gives Eq.~\eqref{eq:incl}.
+
+
+(b) Put $\pi(x)=\Prob(\text{seen}\mid x)$. Every nonempty joint hit event implies observation. Its conditional probability among observed records is $D_S(x)/\pi(x)$. The corresponding probability for the reference run is $\pbar_j(x_j)/\pi(x)>0$. Dividing yields Eq.~\eqref{eq:recover}.
+
+(c) Write $\bar\pi=\int\pi(x)\,G(\dd x)$. The number of observed flaws is binomial with parameters $N$ and $\bar\pi$. For $\bar\pi>0$, each observed record has conditional law
+\[
+\Prob(H=\eta,X\in\dd x\mid\text{seen})
+=\frac{\Prob(H=\eta\mid x)\,G(\dd x)}{\bar\pi}
+\]
+for $\eta\ne0$. Given the count, the observed records are independent draws from this law, in order of appearance. The reported sizes are functions of the path. By part (a) the count and record laws depend on the response only through the specified joint probabilities. When $\bar\pi=0$ the record is empty almost surely. \qed
+
+\paragraph{Corollary~\ref{cor:mult}} For positive marginals, dividing $D_S$ by $\prod_{j\in S}\pbar_j$ gives $\nu_{|S|}$. A known $\mu_1$ yields $\mu_k=\nu_k\mu_1^k$. For $k\ne j$, dividing $D_{\{j,k\}}$ by $\pbar_j$ yields Eq.~\eqref{eq:refind}. \qed
+
+\paragraph{Theorem~\ref{thm:bounds}} Let $U = 1 - M$ and $\psi(u) = \Phi(1 - u)$. By Lemma~\ref{lem:cm}, $\psi^{(j)} \ge 0$ on $[0, 1]$ for all $j$. The moments of $U$ up to order $r$ are linear functions of $\mu_1, \dots, \mu_r$ and conversely, so the feasible sets correspond. For a function whose derivative of order $r+1$ is non-negative, the functions $1, u, \dots, u^r, \psi$ form a weak Chebyshev system on $[0, 1]$, and by the Markov--Krein theorem \cite{KarlinStudden1966,KreinNudelman1977} in the form of Lemma~2.1 of Dette and Schorning~\cite{Dette2013} the maximum of $\int\psi\,\dd F_U$ over distributions with the given moments is attained at the upper principal representation, the unique representation of least index that contains the right end point $u = 1$, and the minimum at the lower principal representation, which does not contain it. (For $\psi^{(r+1)} \ge 0$ without strict inequality, apply the theorem to $\psi + \varepsilon u^{r+1}$ and let $\varepsilon \to 0$.) The two representations depend only on the moments, and $u = 1$ corresponds to $M = 0$. Mapping back gives $F_r^\pm$.
+
+The explicit forms follow from the moment equations. For $r = 2$, the upper representation has atoms at $0$ and $a$ with weight $w$ at $a$. The conditions $wa = \mu_1$ and $wa^2 = \mu_2$ give $a = \mu_2/\mu_1$ and $w = \mu_1^2/\mu_2 = 1/\nu_2$. The lower representation has atoms at $y$ and $1$ with weight $w$ at $1$. Thus $w + (1-w)y = \mu_1$ and $w + (1-w)y^2 = \mu_2$. Subtracting gives $(1 - w)y(1-y) = \mu_1 - \mu_2$, and with $(1-w)(1-y) = 1 - \mu_1$ this gives $y = (\mu_1-\mu_2)/(1-\mu_1)$. For $r = 3$, the upper representation has atoms at $0$, $\xi$, $1$. With weights $w_\xi$ and $w_1$, $w_\xi\xi^k + w_1 = \mu_k$ for $k = 1, 2, 3$, so $w_\xi \xi(1-\xi) = \mu_1 - \mu_2$ and $w_\xi\xi^2(1-\xi) = \mu_2 - \mu_3$, which gives $\xi$. The lower representation is the two-point Gauss quadrature of $F$, whose nodes are the zeros of the orthogonal polynomial of degree two, given by the determinant in the theorem. \qed
+
+\paragraph{Corollary~\ref{cor:ind}} For $r=1$, $F_1^-=\delta_{\mu_1}$. With at least two positive base probabilities, the product rule gives $w^{\prime\prime}(m)>0$ for $0<m<1$. Strict Jensen inequality then applies to any law of positive variance, including the minimiser at a fixed second moment. Otherwise $w$ is affine. Averaging over paths proves the claim. \qed
+
+\paragraph{Corollary~\ref{cor:never}} The function $(1 - m)^n$ is the escape probability of $n$ inspections with $p_k = 1$. Hence, for every $F$ with the given moments, $\Prob_F(M = 0) \le \E_F[(1-M)^n] \le \E_{F_r^+}[(1-M)^n]$, and the right-hand side tends to $F_r^+(\{0\})$ as $n \to \infty$. The bound is attained by $F_r^+$. For $r = 2$ the atom is $1 - 1/\nu_2$. \qed
+
+\paragraph{Eq.~\eqref{eq:windowbounds}} Let $e_j$ be the probability of missing inspections $1$ to $j + k - 1$, so that $e_1 = b_1$. The event of missing these inspections is contained in the event of missing the $k - 1$ inspections shared by windows $j$ and $j+1$, whose probability is $c_j$, and the part of that event that also misses the last inspection of window $j+1$ has probability $b_{j+1} \le c_j$. The overlap of the two can therefore take any value between $\max(0, e_j + b_{j+1} - c_j)$ and $\min(e_j, b_{j+1})$. For any choice, the remaining cells of the new window table can be filled within the complementary events without changing the earlier joint distribution, because the tables constrain only windows of consecutive inspections. Taking the smallest overlap at every step gives the lower end of Eq.~\eqref{eq:windowbounds}, and taking the largest gives $\min_j b_j$, since $e_j \le b_j$. Mixing the two constructions attains every value in between.
+
+\section{Numerical checks}\label{app:verif}
+The verification suite includes direct enumeration of hit patterns and comparisons with linear programming on moment grids. The two example populations agree to $4.4\times10^{-16}$ in two-run conditional pattern probabilities. For three runs their maximum difference is 0.041. The largest absolute deviation in the two- and three-moment comparisons with random schedules is below $9\times10^{-8}$ on the tested grids.
+
+For the 36-inch API~5L~X52 pipeline calculation, doubling the log-depth integration steps from 400 to 800 on 10,000 sampled paths changed failure times by at most $6.8\times 10^{-6}$ in relative terms ($3.2\times 10^{-5}$ for 200 versus 800 steps). All 2,240 annual probabilities across seven schedules and eight models satisfy exact monotone nesting of the one-, two- and three-moment sharp bounds around the scenario curve, and the 1,000,000-path biennial replication uses ten fresh independent seeds (607--616). Both exercises verify numerical implementation within the specified model.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kingsley C. Nwokebirinwa:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+\textbf{Dirk Peschka:} Conceptualization, Methodology, Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+The accompanying code package includes the row inventory with source pages, panel grouping, individual predictions, conditional power calculations, pipeline simulation code, and verification suite (\url{https://github.com/kingsleynwoke/repeated-inspection-bounds}). The underlying aluminium crack inspection records are from Rummel et al.~\cite{Rummel1975}. The pipeline calculations use simulated inputs driven by the physics-derived Modified Paris' Law of Nwokebirinwa and Peschka~\cite{NwokebirinwaPaper6}.
+
+\balance\begingroup\small
+\bibliographystyle{unsrt}
+\bibliography{refs5}
+\endgroup
+\end{document}

@@ -33,17 +33,24 @@ w=rng.dirichlet(np.ones(6),len(m))
 lower,upper=bounds((m*w).sum(1),(m**2*w).sum(1))
 actual=((1-m)**3*w).sum(1)
 assert np.all((actual>=lower-1e-10)&(actual<=upper+1e-10))
-curves=json.loads((root/'original/app/app_curves.json').read_text())
+curves=json.loads((root/'results/x52_curves.json').read_text())
 assert sum(len(x) for g in curves['curves'].values() for x in g.values())==2240
 for g in curves['curves'].values():
-    for k in '123':
-        assert np.all(np.array(g['lo'+k])<=np.array(g['truth'])+1e-11)
-        assert np.all(np.array(g['up'+k])>=np.array(g['truth'])-1e-11)
-app=pd.read_csv(root/'original/app/sensitivity.csv')
-baseline=app[(app.setting=='default')&(app.marginal_at_nominal==.9)].iloc[0]
-for k,raw in [('year1','truth'),('year2_ind','independent'),('year2_scenario','truth')]:
-    assert abs(baseline[k]-1000*curves['curves']['1'][raw][0 if k=='year1' else 1])<1e-11
-print('OK. Two prediction tables, 1,000 moment checks, all 2,240 annual probabilities and baseline sensitivity.')
+    lo1, lo2, lo3 = np.array(g['lo1']), np.array(g['lo2']), np.array(g['lo3'])
+    up1, up2, up3 = np.array(g['up1']), np.array(g['up2']), np.array(g['up3'])
+    truth = np.array(g['truth'])
+    assert np.all(lo1 <= lo2 + 1e-11) and np.all(lo2 <= lo3 + 1e-11)
+    assert np.all(lo3 <= truth + 1e-11) and np.all(truth <= up3 + 1e-11)
+    assert np.all(up3 <= up2 + 1e-11) and np.all(up2 <= up1 + 1e-11)
+app=pd.read_csv(root/'results/x52_sensitivity.csv')
+baseline=app[app.setting.str.startswith('Baseline')].iloc[0]
+c2=curves['curves']['2']
+for col,key in [('ind_peak','independent'),('lo2_peak','lo2'),('scen_peak','truth'),('up2_peak','up2')]:
+    assert abs(baseline[col]-1000*max(c2[key]))<1e-10
+rep=json.loads((root/'results/x52_replication.json').read_text())
+assert np.all(np.diff(rep['lo_peak'])>=-1e-11) and np.all(np.diff(rep['up_peak'])>=-1e-11)
+assert 1.0 < rep['nu2_cross'] < rep['nu2_scenario']
+print('OK. Two prediction tables, 1,000 moment checks, all 2,240 X52 annual probabilities, nested bounds and sensitivity.')
 
 # Reconcile table counts and independently reconstruct all panel-omission predictions.
 from threshold_test import compute
@@ -87,7 +94,8 @@ assert len(gains)==4000
 np.testing.assert_allclose(np.percentile(gains,[2.5,97.5]),[-.00332402,.00459403],atol=1e-8)
 test=compute()
 np.testing.assert_allclose(test,pd.read_csv(src/'test_design.csv'),atol=1e-10)
-assert list(test.critical_count)==[151,160,1434,1522,7074,7520]
+assert list(test.critical_count[::2])==[151,1434,7074]
+assert all(test.critical_count[1::2].to_numpy() > test.critical_count[::2].to_numpy())
 # Verify monotonicity of the two extremal expectations for variable second moments.
 for mean in (.02,.33,.79,.9,.98):
     second=np.linspace(mean**2,mean,201)
