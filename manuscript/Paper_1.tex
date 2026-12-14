@@ -456,18 +456,18 @@ With half-yearly inspection ($\Delta = 0.5$~y), the scenario peak was $0.788 \pm
 
 Table~\ref{tab:sens} varies growth kinetics, detection response, and wall-depth cutoff one at a time on the same 250,000 draws for biennial inspection ($\Delta = 2$~y). Under the frequency-independent ASME~Code Case~2938 upper-bound curve~\cite{SanMarchi2019PVP}, biennial inspection fails in Year~2 even under independence ($2.308 \pm 0.037$). Replacing it with the physics-derived Modified Paris' Law~\cite{NwokebirinwaPaper6} restores apparent safety under independence across all three operational frequencies, but persistent detection heterogeneity ($\nu_2 = 1.07975$) still rules out biennial inspection under both daily ($1.16\times 10^{-5}$~Hz) and intraday ($0.01$~Hz) cycling. Only under faster operational cycling ($0.1$~Hz, where hydrogen diffusion partially starves the crack tip) or higher nominal detection ($\Phi(z) = 0.95$) does the critical threshold $\nu_2^*$ rise above the scenario value. Conversely, lowering $\Phi(z)$ to 0.85 or tightening the depth cutoff to 70\% wall causes biennial inspection to fail even under independence. Thus fracture-kinetics modelling and repeated-inspection dependence jointly determine schedule feasibility.
 
-\begin{table}[!tb]\footnotesize
+\begin{table}[!tb]\scriptsize\setlength{\tabcolsep}{1.6pt}
 \caption{Biennial schedule ($\Delta = 2$~y) sensitivity per 1,000 initial flaws (250,000 shared draws). Entries give peak annual failure probability and one simulation standard error, together with the critical $\nu_2^*$ at which $F_2^-$ crosses 1.0 (dash indicates failure already under independence).}\label{tab:sens}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Change & Independent & Lower ($F_2^-$) & Scenario & $\nu_2^*$\\\midrule
-Baseline ($1.16\times 10^{-5}$~Hz) & $0.771\pm0.023$ & $1.387\pm0.028$ & $2.073\pm0.030$ & $1.0519$\\
-Intraday ($0.01$~Hz) & $0.503\pm0.018$ & $1.079\pm0.023$ & $1.828\pm0.027$ & $1.0761$\\
-Fast cycling ($0.1$~Hz) & $0.251\pm0.012$ & $0.631\pm0.016$ & $1.370\pm0.021$ & $1.0933$\\
-ASME Code Case 2938 & $2.308\pm0.037$ & $2.308\pm0.037$ & $2.308\pm0.037$ & ---\\
-$\Phi(z)=0.85$ & $1.577\pm0.040$ & $2.224\pm0.044$ & $2.729\pm0.045$ & ---\\
-$\Phi(z)=0.95$ & $0.279\pm0.011$ & $0.767\pm0.012$ & $1.655\pm0.021$ & $1.0866$\\
-70\% wall depth & $1.368\pm0.037$ & $2.019\pm0.041$ & $2.594\pm0.040$ & ---\\
+Case & Indep. & Lower ($F_2^-$) & Scenario & $\nu_2^*$\\\midrule
+Daily ($1.16{\times}10^{-5}$~Hz) & $0.771{\pm}0.023$ & $1.387{\pm}0.028$ & $2.073{\pm}0.030$ & $1.0519$\\
+Intraday ($0.01$~Hz) & $0.503{\pm}0.018$ & $1.079{\pm}0.023$ & $1.828{\pm}0.027$ & $1.0761$\\
+Fast ($0.1$~Hz) & $0.251{\pm}0.012$ & $0.631{\pm}0.016$ & $1.370{\pm}0.021$ & $1.0933$\\
+ASME CC~2938 & $2.308{\pm}0.037$ & $2.308{\pm}0.037$ & $2.308{\pm}0.037$ & ---\\
+$\Phi(z)=0.85$ & $1.577{\pm}0.040$ & $2.224{\pm}0.044$ & $2.729{\pm}0.045$ & ---\\
+$\Phi(z)=0.95$ & $0.279{\pm}0.011$ & $0.767{\pm}0.012$ & $1.655{\pm}0.021$ & $1.0866$\\
+70\% wall depth & $1.368{\pm}0.037$ & $2.019{\pm}0.041$ & $2.594{\pm}0.040$ & ---\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -539,7 +539,7 @@ This research did not receive any specific grant from funding agencies in the pu
 \section*{Data and code availability}
 The accompanying code package includes the row inventory with source pages, panel grouping, individual predictions, conditional power calculations, pipeline simulation code, and verification suite (\url{https://github.com/kingsleynwoke/repeated-inspection-bounds}). The underlying aluminium crack inspection records are from Rummel et al.~\cite{Rummel1975}. The pipeline calculations use simulated inputs driven by the physics-derived Modified Paris' Law of Nwokebirinwa and Peschka~\cite{NwokebirinwaPaper6}.
 
-\balance\begingroup\small
+\begingroup\small
 \bibliographystyle{unsrt}
 \bibliography{refs5}
 \endgroup
