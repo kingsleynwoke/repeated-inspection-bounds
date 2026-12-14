@@ -101,14 +101,17 @@ def rate_mod_paris(dK, freq, XC):
     return XC * Cpiv * ((dK / 18.0) ** meff) * 1e-3
 
 
-def rate_asme(dK, XC):
-    """ASME B31.12 / BPVC Section VIII Div. 3 Code Case 2938 ferritic-steel master curve (m/cycle)."""
+def rate_asme(dK, XC, scaled_5p5=False):
+    """ASME B31.12 / BPVC Section VIII Div. 3 Code Case 2938 ferritic-steel master curve (m/cycle).
+    Uses exact min(b1, b2) branch switching with BS 7910 high-R air floor, and optional
+    Bortot et al. (2023) sqrt(f / 211) partial-pressure correction at p_max = 5.5 MPa."""
     dK = np.maximum(dK, 1e-6)
-    fR_air = ((2.88 - R_RATIO) / (2.88 - 0.1)) ** (-1.0)
-    air = 1.03e-8 * fR_air * (dK ** 3.0)
-    b1 = 3.5e-11 * ((1.0 + 0.4286 * R_RATIO) / (1.0 - R_RATIO)) * (dK ** 6.5)
-    b2 = 1.5e-8 * ((1.0 + 2.0 * R_RATIO) / (1.0 - R_RATIO)) * (dK ** 3.66)
-    return XC * (air + 1.0 / (1.0 / np.maximum(b1, 1e-30) + 1.0 / np.maximum(b2, 1e-30))) * 1e-3
+    x = dK * np.sqrt(1000.0)
+    air = np.where(x < 196.0, 4.80e-18 * (x ** 5.10), 5.86e-13 * (x ** 2.88)) * 1e-3  # m/cycle
+    fug = P_MAX * np.exp(15.84e-6 * (P_MAX * 1e6) / (8.314 * 293.15)) if scaled_5p5 else 211.0
+    b1 = 3.5e-14 * ((1.0 + 0.4286 * R_RATIO) / (1.0 - R_RATIO)) * (dK ** 6.5) * np.sqrt(fug / 211.0)
+    b2 = 1.5e-11 * ((1.0 + 2.0 * R_RATIO) / (1.0 - R_RATIO)) * (dK ** 3.66)
+    return XC * np.maximum(air, np.minimum(b1, b2))
 
 
 def fad_margin(a, c, Kmat, sy):
@@ -146,7 +149,14 @@ def sim_chunk(args):
     aI[:, 0] = a0
     cI[:, 0] = c0
 
-    rate_fn = (lambda dk: rate_mod_paris(dk, freq, XC)) if mode == "mod" else (lambda dk: rate_asme(dk, XC))
+    if mode == "mod":
+        rate_fn = lambda dk: rate_mod_paris(dk, freq, XC)
+    elif mode == "asme_unscaled":
+        rate_fn = lambda dk: rate_asme(dk, XC, scaled_5p5=False)
+    elif mode == "asme_scaled":
+        rate_fn = lambda dk: rate_asme(dk, XC, scaled_5p5=True)
+    else:
+        raise ValueError(f"Unknown mode: {mode}")
     for _ in range(nstep):
         ra1 = rate_fn(DELTA_SIGMA * kfac(a, c, np.pi / 2.0)[0])
         rc1 = rate_fn(DELTA_SIGMA * kfac(a, c, 0.0)[0])
@@ -278,12 +288,15 @@ def main():
     err_200_800 = float(np.max(np.abs(tf200 - tf800) / np.maximum(tf800, 1e-12)))
     print(f"   max rel |dt_f|/t_f: 200 vs 800 = {err_200_800:.3e}; 400 vs 800 = {err_400_800:.3e}", flush=True)
 
-    # 2. Primary 250,000-path 40-year schedule matrix
-    print("2. Running primary 250,000-path 40-year calculation...", flush=True)
-    N_MAIN = 250_000
-    U_main = np.random.default_rng(61).standard_normal((N_MAIN, 5))
+    # 2. Unified 1,000,000-path ensemble (10 independent batches of 100,000 paths, seeds 607..616)
+    # Used consistently for Table 2, Table 3, Section 7.3, and Fig. 4b (eliminates 250k vs 1M discrepancy!)
+    print("2. Running unified 1,000,000-path 40-year calculation (seeds 607..616)...", flush=True)
+    seeds = list(range(607, 617))
+    U_batches = [np.random.default_rng(s).standard_normal((100_000, 5)) for s in seeds]
+    U_main = np.concatenate(U_batches, axis=0)
+    N_MAIN = len(U_main)
     times_all = np.arange(0.0, HORIZON, 0.5)
-    tf_main, aI_main, cI_main = run_paths(U_main, times_all, mode="mod", freq=FREQ_DAILY, depth_frac=0.8, nstep=400)
+    tf_main, aI_main, cI_main = run_paths(U_main, times_all, mode="mod", freq=FREQ_DAILY, depth_frac=0.8, nstep=400, workers=6)
     uninspected = annual_curve(tf_main, np.ones(N_MAIN))
     pf40_noinsp = float(uninspected.sum())
     print(f"   Done in {time.time() - t0:.1f}s. Uninspected Pf(40y) = {pf40_noinsp:.4f}", flush=True)
@@ -315,7 +328,6 @@ def main():
             flush=True,
         )
 
-    # Also compute MC SE for half-yearly scenario peak
     cols05 = np.arange(0, len(times_all), 1)
     P05 = pod_matrix(aI_main[:, cols05], cI_main[:, cols05], 0.90)
     w05_scen = escape_weights(P05, [1.0, 0.90, 0.05], [0.68, 0.24, 0.08])
@@ -325,7 +337,7 @@ def main():
 
     payload = {
         "n_paths": N_MAIN,
-        "seed": 61,
+        "seeds": seeds,
         "pipe": {"D_mm": D_MM, "t_mm": T_MM, "p_max_MPa": P_MAX, "R": R_RATIO, "cpy": CPY, "freq_Hz": FREQ_DAILY},
         "mu": [MU1, MU2, MU3],
         "years": list(range(1, HORIZON + 1)),
@@ -338,73 +350,33 @@ def main():
     }
     (RES / "x52_curves.json").write_text(json.dumps(payload, indent=1))
 
-    # 3. One-at-a-time sensitivity at Delta = 2 yr on the same 250,000 random draws
-    print("3. Running one-at-a-time sensitivity (Delta = 2 yr, 250,000 paths)...", flush=True)
+    # 3. Exact 1,000,000-path Delta = 2 yr nu2-crossing curve (computed on the exact same 10 batches)
+    print("3. Computing Delta = 2 yr nu2-crossing curve on the 10 batches...", flush=True)
     cols2 = np.arange(0, len(times_all), 4)
-    sens_rows = []
-
-    def add_sens(label, tf_s, aI_s, cI_s, q_nom=0.90):
-        P = pod_matrix(aI_s, cI_s, q_nom)
-        w_ind = escape_weights(P, [MU1], [1.0])
-        w_lo2 = escape_weights(P, *reps["2"]["lower"])
-        w_scen = escape_weights(P, [1.0, 0.90, 0.05], [0.68, 0.24, 0.08])
-        w_up2 = escape_weights(P, *reps["2"]["upper"])
-        stats_row = []
-        for w in (w_ind, w_lo2, w_scen, w_up2):
-            yrs = annual_curve(tf_s, w)
-            j = int(yrs.argmax())
-            vals = w * ((tf_s >= j) & (tf_s < j + 1))
-            stats_row.extend([float(yrs[j] * 1000.0), float(vals.std(ddof=1) * 1000.0 / np.sqrt(len(tf_s)))])
-
-        def f_lo(nu):
-            return two_moment_extremes_at_nu(tf_s, P, nu)[0] - 1.0
-
-        nu_star = float("nan")
-        if f_lo(1.0) < 0.0 and f_lo(1.0 / MU1 - 1e-6) > 0.0:
-            nu_star = float(brentq(f_lo, 1.0, 1.0 / MU1 - 1e-6, xtol=1e-5))
-        sens_rows.append([label, q_nom, *stats_row, nu_star])
-        print(
-            f"   {label:30s} | ind={stats_row[0]:.3f}±{stats_row[1]:.3f} | lo2={stats_row[2]:.3f}±{stats_row[3]:.3f} | "
-            f"scen={stats_row[4]:.3f}±{stats_row[5]:.3f} | up2={stats_row[6]:.3f} | nu2*={nu_star:.4f}",
-            flush=True,
-        )
-
-    add_sens("Baseline (daily, 1.16e-5 Hz)", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.90)
-    add_sens("Phi(z) = 0.85", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.85)
-    add_sens("Phi(z) = 0.95", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.95)
-
-    for label, mode, freq, dfrac in [
-        ("70% wall depth", "mod", FREQ_DAILY, 0.7),
-        ("Intraday (0.01 Hz)", "mod", 0.01, 0.8),
-        ("Fast operational (0.1 Hz)", "mod", 0.10, 0.8),
-        ("ASME Code Case 2938", "asme", FREQ_DAILY, 0.8),
-    ]:
-        tf_v, aI_v, cI_v = run_paths(U_main, times2, mode=mode, freq=freq, depth_frac=dfrac, nstep=400)
-        add_sens(label, tf_v, aI_v, cI_v, 0.90)
-
-    with (RES / "x52_sensitivity.csv").open("w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["setting", "q_nom", "ind_peak", "ind_se", "lo2_peak", "lo2_se", "scen_peak", "scen_se", "up2_peak", "up2_se", "nu2_star"])
-        w.writerows(sens_rows)
-
-    # 4. Independent 1,000,000-path replication (10 fresh seeds 607..616) for Delta = 2 yr nu2 crossing
-    print("4. Running independent 1,000,000-path replication for Delta = 2 yr...", flush=True)
-    seeds = list(range(607, 617))
-    with ProcessPoolExecutor(max_workers=5) as pool:
-        rep_parts = list(pool.map(replication_worker, seeds))
-    nu_grid = rep_parts[0][0]
-    lo_batches = np.stack([p[1] for p in rep_parts], axis=0)   # (10, n_nu, 40)
-    up_batches = np.stack([p[2] for p in rep_parts], axis=0)
-    scen_batches = np.stack([p[3] for p in rep_parts], axis=0) # (10, 40)
+    P2_all = pod_matrix(aI_main[:, cols2], cI_main[:, cols2], 0.90)
+    nu_grid = np.unique(np.r_[np.linspace(1.0, 1.0 / MU1, 45), NU2_SCENARIO])
+    lo_batches = np.zeros((len(seeds), len(nu_grid), HORIZON))
+    up_batches = np.zeros((len(seeds), len(nu_grid), HORIZON))
+    scen_batches = np.zeros((len(seeds), HORIZON))
+    for b in range(len(seeds)):
+        sl = slice(b * 100_000, (b + 1) * 100_000)
+        tf_b, P_b = tf_main[sl], P2_all[sl]
+        for i, nu in enumerate(nu_grid):
+            mu2_i = nu * (MU1 ** 2)
+            y = max(0.0, (MU1 - mu2_i) / (1.0 - MU1))
+            w1 = (MU1 - y) / (1.0 - y) if y < 1.0 - 1e-15 else 1.0
+            a_up = min(1.0, mu2_i / MU1)
+            w_up = 1.0 / nu
+            lo_batches[b, i] = annual_curve(tf_b, escape_weights(P_b, [y, 1.0], [1.0 - w1, w1]))
+            up_batches[b, i] = annual_curve(tf_b, escape_weights(P_b, [0.0, a_up], [1.0 - w_up, w_up]))
+        scen_batches[b] = annual_curve(tf_b, escape_weights(P_b, [1.0, 0.90, 0.05], [0.68, 0.24, 0.08]))
 
     lo_pool = lo_batches.mean(axis=0)
     up_pool = up_batches.mean(axis=0)
     scen_pool = scen_batches.mean(axis=0)
-
     lo_peak = lo_pool.max(axis=1) * 1000.0
     up_peak = up_pool.max(axis=1) * 1000.0
     scen_peak = float(scen_pool.max() * 1000.0)
-    # Replicate SE across 10 independent batches of 100,000 paths at the pooled peak year
     lo_peak_yr = lo_pool.argmax(axis=1)
     up_peak_yr = up_pool.argmax(axis=1)
     lo_se = np.array([lo_batches[:, i, lo_peak_yr[i]].std(ddof=1) * 1000.0 / np.sqrt(len(seeds)) for i in range(len(nu_grid))])
@@ -412,7 +384,6 @@ def main():
     j_sc = int(scen_pool.argmax())
     scen_se = float(scen_batches[:, j_sc].std(ddof=1) * 1000.0 / np.sqrt(len(seeds)))
 
-    # Crossing of lower bound lo_peak(nu) = 1.0 by piecewise-linear interpolation on fine grid (plus per-batch SE)
     def find_cross(vals):
         idx = int(np.flatnonzero(vals >= 1.0)[0])
         x0, x1 = float(nu_grid[idx - 1]), float(nu_grid[idx])
@@ -422,10 +393,10 @@ def main():
     nu_star_pool = find_cross(lo_peak)
     batch_cross = [find_cross(lo_batches[b].max(axis=1) * 1000.0) for b in range(len(seeds))]
     nu_star_se = float(np.std(batch_cross, ddof=1) / np.sqrt(len(seeds)))
-
     i_scen = int(np.argmin(np.abs(nu_grid - NU2_SCENARIO)))
+
     rep_out = {
-        "n_paths": int(sum(p[4] for p in rep_parts)),
+        "n_paths": N_MAIN,
         "seeds": seeds,
         "nu_grid": nu_grid.tolist(),
         "lo_peak": lo_peak.tolist(),
@@ -446,12 +417,82 @@ def main():
     }
     (RES / "x52_replication.json").write_text(json.dumps(rep_out, indent=1))
     print(
-        f"   Replication (1,000,000 paths): ind={rep_out['ind_peak']:.4f}±{rep_out['ind_se']:.4f}, "
+        f"   1M-path baseline: ind={rep_out['ind_peak']:.4f}±{rep_out['ind_se']:.4f}, "
         f"lo2@scen={rep_out['lo2_at_scenario']:.4f}±{rep_out['lo2_at_scenario_se']:.4f}, "
-        f"scen={scen_peak:.4f}±{scen_se:.4f}, up2@scen={rep_out['up2_at_scenario']:.4f}±{rep_out['up2_at_scenario_se']:.4f}",
+        f"scen={scen_peak:.4f}±{scen_se:.4f}, up2@scen={rep_out['up2_at_scenario']:.4f}±{rep_out['up2_at_scenario_se']:.4f}, "
+        f"nu2*={nu_star_pool:.5f}±{nu_star_se:.5f}",
         flush=True,
     )
-    print(f"   Critical nu2* = {nu_star_pool:.5f} ± {nu_star_se:.5f} (total time {time.time() - t0:.1f}s)", flush=True)
+
+    # 4. One-at-a-time sensitivity at Delta = 2 yr on the exact same 1,000,000 random draws
+    print("4. Running one-at-a-time sensitivity (Delta = 2 yr, 1,000,000 shared paths)...", flush=True)
+    sens_rows = []
+
+    def add_sens(label, tf_s, aI_s, cI_s, q_nom=0.90, mu1_eff=MU1):
+        P = pod_matrix(aI_s, cI_s, q_nom)
+        mu2_eff = NU2_SCENARIO * (mu1_eff ** 2)
+        y2 = max(0.0, (mu1_eff - mu2_eff) / (1.0 - mu1_eff))
+        w2_lo = (mu1_eff - y2) / (1.0 - y2) if y2 < 1.0 - 1e-15 else 1.0
+        a2_up = min(1.0, mu2_eff / mu1_eff)
+        w2_up = 1.0 / NU2_SCENARIO
+
+        w_ind = escape_weights(P, [mu1_eff], [1.0])
+        w_lo2 = escape_weights(P, [y2, 1.0], [1.0 - w2_lo, w2_lo])
+        if abs(mu1_eff - MU1) < 1e-12:
+            w_scen = escape_weights(P, [1.0, 0.90, 0.05], [0.68, 0.24, 0.08])
+        else:
+            w_scen = None
+        w_up2 = escape_weights(P, [0.0, a2_up], [1.0 - w2_up, w2_up])
+
+        stats_row = []
+        peak_yrs = []
+        for w in (w_ind, w_lo2, w_scen, w_up2):
+            if w is None:
+                stats_row.extend([float("nan"), float("nan")])
+                peak_yrs.append(-1)
+                continue
+            yrs = annual_curve(tf_s, w)
+            j = int(yrs.argmax())
+            vals = w * ((tf_s >= j) & (tf_s < j + 1))
+            stats_row.extend([float(yrs[j] * 1000.0), float(vals.std(ddof=1) * 1000.0 / np.sqrt(len(tf_s)))])
+            peak_yrs.append(j + 1)
+
+        def f_lo(nu):
+            return two_moment_extremes_at_nu(tf_s, P, nu, mu1=mu1_eff)[0] - 1.0
+
+        nu_star = float("nan")
+        if f_lo(1.0) < 0.0 and f_lo(1.0 / mu1_eff - 1e-6) > 0.0:
+            nu_star = float(brentq(f_lo, 1.0, 1.0 / mu1_eff - 1e-6, xtol=1e-5))
+        sens_rows.append([label, q_nom, mu1_eff, *stats_row, nu_star, peak_yrs[0], peak_yrs[1]])
+        print(
+            f"   {label:32s} | ind={stats_row[0]:.3f}±{stats_row[1]:.3f} (y{peak_yrs[0]}) | "
+            f"lo2={stats_row[2]:.3f}±{stats_row[3]:.3f} (y{peak_yrs[1]}) | "
+            f"scen={stats_row[4]:.3f} | up2={stats_row[6]:.3f} | nu2*={nu_star:.4f}",
+            flush=True,
+        )
+
+    add_sens("Baseline (daily, 1.16e-5 Hz)", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.90, MU1)
+    add_sens("Phi(z) = 0.85", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.85, MU1)
+    add_sens("Phi(z) = 0.95", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.95, MU1)
+    add_sens("Ceiling mu1 = 0.85 (fixed nu2)", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.90, 0.85)
+    add_sens("Ceiling mu1 = 0.92 (fixed nu2)", tf_main, aI_main[:, cols2], cI_main[:, cols2], 0.90, 0.92)
+
+    for label, mode, freq, dfrac in [
+        ("70% wall depth", "mod", FREQ_DAILY, 0.7),
+        ("Intraday (0.01 Hz)", "mod", 0.01, 0.8),
+        ("Fast operational (0.1 Hz)", "mod", 0.10, 0.8),
+        ("ASME CC 2938 (5.5 MPa scaled)", "asme_scaled", FREQ_DAILY, 0.8),
+        ("ASME CC 2938 (106 MPa unscaled)", "asme_unscaled", FREQ_DAILY, 0.8),
+    ]:
+        tf_v, aI_v, cI_v = run_paths(U_main, times2, mode=mode, freq=freq, depth_frac=dfrac, nstep=400, workers=6)
+        add_sens(label, tf_v, aI_v, cI_v, 0.90, MU1)
+
+    with (RES / "x52_sensitivity.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["setting", "q_nom", "mu1", "ind_peak", "ind_se", "lo2_peak", "lo2_se", "scen_peak", "scen_se", "up2_peak", "up2_se", "nu2_star", "ind_peak_yr", "lo2_peak_yr"])
+        w.writerows(sens_rows)
+
+    print(f"Completed unified 1,000,000-path study in {time.time() - t0:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
