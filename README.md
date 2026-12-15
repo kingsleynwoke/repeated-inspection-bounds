@@ -1,6 +1,12 @@
 # Repeated inspections and bounds on failure probability
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/repeated-inspection-bounds/blob/main/notebooks/colab_runner.ipynb)
+
 Computational companion to **What repeated inspections reveal about missed flaws and the bounds on failure probability** (K.C. Nwokebirinwa & D. Peschka).
+
+## Run in Google Colab
+
+Click the **Open in Colab** badge above to launch [notebooks/colab_runner.ipynb](notebooks/colab_runner.ipynb) (pure NumPy/SciPy/Matplotlib, zero special installation required).
 
 ## Structure
 
