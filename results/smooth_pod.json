@@ -1,0 +1,26 @@
+{
+ "observed": 138,
+ "banded_independent": 51.9601067437312,
+ "smooth_linear": 36.75470119423991,
+ "smooth_quadratic": 43.58904500058677,
+ "excess_ci95": {
+  "banded": [
+   46.1,
+   132.04
+  ],
+  "smooth_linear": [
+   55.05,
+   154.72
+  ],
+  "smooth_quadratic": [
+   50.82,
+   144.77
+  ]
+ },
+ "brier": {
+  "banded": 0.06571571996638968,
+  "smooth_linear": 0.07276091230478324,
+  "smooth_quadratic": 0.0696964866681641,
+  "midpoint": 0.06277487892551352
+ }
+}

@@ -1,5 +1,5 @@
 """Generate Fig. 4 (evidence.pdf): (a) NASA whole-panel holdout bounds and
-(b) sharp two-moment peak-risk band vs. nu_2 for biennial inspection on the 36-in API 5L X52 pipeline."""
+(b) 40-year failure probability against inspection interval on the simulated pipeline."""
 import json
 from pathlib import Path
 import shutil
@@ -44,36 +44,27 @@ a.set_xlabel("All-three misses (count)")
 a.set_title("(a)  Whole panels held out", loc="left", fontsize=9.4, fontweight="bold")
 a.legend(frameon=False, loc="lower right", fontsize=7.4, handlelength=1.05)
 
-# Panel (b): Sharp two-moment peak-risk band vs nu_2 for biennial inspection (Delta = 2 y, X52 pipe)
+# Panel (b): 40-year failure probability against inspection interval, published ASME curve
 a = axs[1]
-rep = json.loads((root / "results/x52_replication.json").read_text())
-nu = np.array(rep["nu_grid"])
-lo = np.array(rep["lo_peak"])
-up = np.array(rep["up_peak"])
-cross = float(rep["nu2_cross"])
-nu_scen = float(rep["nu2_scenario"])
-ind_val = float(rep["ind_peak"])
-scen_val = float(rep["scen_peak"])
-
-a.fill_between(nu, lo, up, color=blue, alpha=0.18, lw=0, label="Two-moment band")
-a.plot(nu, lo, color=blue, lw=1.7, label=r"Sharp lower ($F_2^-$)")
-a.plot(nu, up, color=blue, lw=1.2, ls="--", label=r"Sharp upper ($F_2^+$)")
-a.axhline(1.0, lw=1.0, color=red, ls="--")
-a.plot([cross, cross], [0.4, 1.0], color="#677884", ls=":", lw=1.0)
-a.plot([1.0, cross], [ind_val, 1.0], "o", ms=4.0, c=ink)
-a.plot(nu_scen, scen_val, "s", ms=4.4, c=red, label="Scenario")
-a.set_xlim(0.995, 1.116)
-a.set_ylim(0.4, 3.15)
-a.set_xticks([1.0, 1.05, 1.10])
-a.text(1.085, 0.87, "Target", color=red, fontsize=7.8)
-a.text(1.004, ind_val - 0.16, "Independent", fontsize=7.5)
-a.text(cross + 0.0025, 0.54, f"{cross:.4f}", fontsize=7.8)
-a.set_ylabel("Peak annual failures per 1,000 flaws")
-a.set_xlabel(r"Normalised second moment  $\nu_2$")
-a.set_title("(b)  Biennial inspection", loc="left", fontsize=9.4, fontweight="bold")
-a.legend(frameon=False, loc="upper left", fontsize=6.9, handlelength=1.25)
+rep = json.loads((root / "results/asme_curves.json").read_text())
+c = rep["curves_per_1000"]
+x = [int(k) for k in c if int(k) <= 7]
+f = lambda k: [sum(c[str(d)][k]) for d in x]
+a.fill_between(x, f("lo1"), f("up1"), color="#c9d3d9", alpha=0.55, lw=0, label="Mean only")
+a.fill_between(x, f("lo2"), f("up2"), color=blue, alpha=0.45, lw=0, label="Two moments")
+a.plot(x, f("independent"), "x-", color=red, lw=1.3, ms=4.5, label="Independent")
+a.axhline(rep["target_40y_per_1000"], lw=1.0, color=ink, ls="--")
+a.text(1.0, rep["target_40y_per_1000"] + 2.2, "Target", color=ink, fontsize=7.8)
+a.set_xlim(0.9, 7.1)
+a.set_ylim(0, 70)
+a.set_xticks(x)
+a.set_ylabel("Failures in 40 years per 1,000 flaws")
+a.set_xlabel("Inspection interval (years)")
+a.set_title("(b)  Simulated pipeline", loc="left", fontsize=9.4, fontweight="bold")
+a.legend(frameon=False, loc="lower right", fontsize=7.4, handlelength=1.25)
 
 fig.subplots_adjust(left=0.10, bottom=0.18, right=0.986, top=0.89, wspace=0.38)
+fig.savefig(root / "logs/evidence_preview.png", dpi=170)
 fig.savefig(root / "evidence.pdf", metadata={"CreationDate": None})
 shutil.copy2(root / "evidence.pdf", root / "manuscript/figs/evidence.pdf")
 print("Saved evidence.pdf and manuscript/figs/evidence.pdf")

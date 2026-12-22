@@ -1,0 +1,135 @@
+\begin{thebibliography}{10}
+
+\bibitem{BerensHovey1984}
+A.~P. Berens and P.~W. Hovey.
+\newblock Flaw detection reliability criteria, volume {I}: Methods and results.
+\newblock Technical Report AFWAL-TR-84-4022, Air Force Wright Aeronautical Laboratories, University of Dayton Research Institute, 1984.
+
+\bibitem{Rummel1975}
+W.~D. Rummel, R.~A. Rathke, P.~H. Todd, Jr., and S.~J. Mullen.
+\newblock The detection of tightly closed flaws by nondestructive testing ({NDT}) methods.
+\newblock Technical Report MCR-75-212, Martin Marietta Aerospace, for NASA, 1975.
+\newblock \url{https://ntrs.nasa.gov/citations/19760007387}.
+
+\bibitem{Hong1997}
+H.~P. Hong.
+\newblock Reliability analysis with nondestructive inspection.
+\newblock {\em Structural Safety}, 19(4):383--395, 1997.
+
+\bibitem{RouhanSchoefs2003}
+A.~Rouhan and F.~Schoefs.
+\newblock Probabilistic modeling of inspection results for offshore structures.
+\newblock {\em Structural Safety}, 25(4):379--399, 2003.
+
+\bibitem{StraubFaber2005}
+D.~Straub and M.~H. Faber.
+\newblock Risk based inspection planning for structural systems.
+\newblock {\em Structural Safety}, 27(4):335--355, 2005.
+
+\bibitem{Shook2008}
+B.~D. Shook, H.~R. Millwater, M.~P. Enright, S.~J. Hudak, and W.~L. Francis.
+\newblock Simulation of recurring automated inspections on probability-of-fracture estimates.
+\newblock {\em Structural Health Monitoring}, 7(4):293--307, 2008.
+
+\bibitem{Jung2024}
+S.~Jung, Y.~Kim, D.~Lee, and J.-H. Choi.
+\newblock Analysis of reliability and effectiveness of repeated inspections based on correlated probability of detection.
+\newblock {\em Journal of Nondestructive Evaluation}, 43:96, 2024.
+
+\bibitem{EckhardtLee1985}
+D.~E. Eckhardt, Jr. and L.~D. Lee.
+\newblock A theoretical basis for the analysis of redundant software subject to coincident errors.
+\newblock Technical Report NASA TM-86369, NASA Langley Research Center, 1985.
+\newblock \url{https://ntrs.nasa.gov/citations/19850015006}.
+
+\bibitem{Link2003}
+W.~A. Link.
+\newblock Nonidentifiability of population size from capture-recapture data with heterogeneous detection probabilities.
+\newblock {\em Biometrics}, 59(4):1123--1130, 2003.
+
+\bibitem{Holzmann2006}
+H.~Holzmann, A.~Munk, and W.~Zucchini.
+\newblock On identifiability in capture--recapture models.
+\newblock {\em Biometrics}, 62(3):934--936, 2006.
+
+\bibitem{MILHDBK1823A}
+U.S. Department of Defense.
+\newblock {\em {MIL-HDBK-1823A}: Nondestructive Evaluation System Reliability Assessment}, 2009.
+
+\bibitem{API1163}
+{American Petroleum Institute}.
+\newblock {API Standard 1163}: In-line inspection systems qualification.
+\newblock Standard 3rd edition, API, Washington, DC, 2021.
+
+\bibitem{Wood1999}
+G.~R. Wood.
+\newblock Binomial mixtures: Geometric estimation of the mixing distribution.
+\newblock {\em The Annals of Statistics}, 27(5):1706--1721, 1999.
+
+\bibitem{KarlinStudden1966}
+S.~Karlin and W.~J. Studden.
+\newblock {\em Tchebycheff Systems: With Applications in Analysis and Statistics}.
+\newblock Interscience, New York, 1966.
+
+\bibitem{KreinNudelman1977}
+M.~G. Krein and A.~A. Nudel'man.
+\newblock {\em The {M}arkov Moment Problem and Extremal Problems}, volume~50 of {\em Translations of Mathematical Monographs}.
+\newblock American Mathematical Society, Providence, RI, 1977.
+
+\bibitem{Dette2013}
+Holger Dette and Kirsten Schorning.
+\newblock Complete classes of designs for nonlinear regression models and principal representations of moment spaces.
+\newblock {\em The Annals of Statistics}, 41(3):1260--1267, 2013.
+
+\bibitem{NwokebirinwaPaper3}
+K.~C. Nwokebirinwa and D.~Peschka.
+\newblock Minimum inspection counts under rolling annual risk limits for hydrogen pipelines.
+\newblock Companion manuscript; code available at \url{https://github.com/kingsleynwoke/hydrogen-inspection-windows}, 2026.
+
+\bibitem{Chao1987}
+A.~Chao.
+\newblock Estimating the population size for capture--recapture data with unequal catchability.
+\newblock {\em Biometrics}, 43(4):783--791, 1987.
+
+\bibitem{Hailperin1965}
+T.~Hailperin.
+\newblock Best possible inequalities for the probability of a logical function of events.
+\newblock {\em The American Mathematical Monthly}, 72:343--359, 1965.
+
+\bibitem{Hunter1976}
+D.~Hunter.
+\newblock An upper bound for the probability of a union.
+\newblock {\em Journal of Applied Probability}, 13(3):597--603, 1976.
+
+\bibitem{Hong2013}
+Yili Hong.
+\newblock On computing the distribution function for the {Poisson} binomial distribution.
+\newblock {\em Computational Statistics \& Data Analysis}, 59:41--51, 2013.
+
+\bibitem{SanMarchi2024}
+C.~San~Marchi, J.~A. Ronevich, P.~Bortot, M.~Ortolani, K.~Xu, and M.~Rana.
+\newblock Technical basis for fatigue crack growth rules in gaseous hydrogen for {ASME B31.12} {Code Case} 220 and for revision of {ASME VIII-3} {Code Case} 2938-1.
+\newblock In {\em Proceedings of the ASME Pressure Vessels and Piping Conference}, 2024.
+\newblock Paper PVP2024-122529, \url{https://www.osti.gov/servlets/purl/2587558}.
+
+\bibitem{NewmanRaju1981}
+J.~C. Newman, Jr. and I.~S. Raju.
+\newblock An empirical stress-intensity factor equation for the surface crack.
+\newblock {\em Engineering Fracture Mechanics}, 15(1--2):185--192, 1981.
+
+\bibitem{KiefnerVieth1989}
+J.~F. Kiefner and P.~H. Vieth.
+\newblock A modified criterion for evaluating the remaining strength of corroded pipe.
+\newblock Technical Report Final Report PR-3-805, Battelle, American Gas Association, 1989.
+
+\bibitem{BS7910}
+{British Standards Institution}.
+\newblock {\em {BS 7910:2019}: Guide to Methods for Assessing the Acceptability of Flaws in Metallic Structures}.
+\newblock BSI, London, 2019.
+
+\bibitem{ROSEN2021}
+{ROSEN Swiss AG}.
+\newblock {RoCD EMAT-C} service: in-line high resolution axial crack detection and sizing, performance specification.
+\newblock Document RoCD-EMAT-C\_SF\_EN\_21.1.1\_US, 2021.
+
+\end{thebibliography}

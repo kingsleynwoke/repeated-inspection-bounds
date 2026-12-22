@@ -92,7 +92,7 @@ for tag,expected in [('panel',[51.96010674,123.98008065,156.59466197,373]),
 gains=pd.read_csv(src/'weighted_gain.csv').gain
 assert len(gains)==4000
 np.testing.assert_allclose(np.percentile(gains,[2.5,97.5]),[-.00332402,.00459403],atol=1e-8)
-test=compute()
+test=compute(__import__("json").load(open(src.parent/"results"/"asme_curves.json"))["nu2_cross_5y"])
 np.testing.assert_allclose(test,pd.read_csv(src/'test_design.csv'),atol=1e-10)
 assert list(test.critical_count[::2])==[151,1434,7074]
 assert all(test.critical_count[1::2].to_numpy() > test.critical_count[::2].to_numpy())

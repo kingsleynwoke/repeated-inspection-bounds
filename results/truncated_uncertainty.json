@@ -1,0 +1,20 @@
+{
+ "totals": {
+  "observed": 138.0,
+  "independent": 51.96,
+  "lower": 106.63,
+  "upper": 138.37
+ },
+ "observed_minus_independent": [
+  50.93,
+  119.12
+ ],
+ "observed_minus_lower": [
+  9.89,
+  45.48
+ ],
+ "upper_minus_observed": [
+  -14.11,
+  18.45
+ ]
+}

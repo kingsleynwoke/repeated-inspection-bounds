@@ -44,6 +44,6 @@ def compute(cross=None):
 
 
 if __name__ == "__main__":
-    d = compute()
+    d = compute(json.loads((ROOT / "results/asme_curves.json").read_text())["nu2_cross_5y"])
     print(d.to_string(index=False))
     d.to_csv(ROOT / "source/test_design.csv", index=False, float_format="%.12g")
