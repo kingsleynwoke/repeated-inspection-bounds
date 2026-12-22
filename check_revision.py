@@ -29,5 +29,10 @@ for l in z.splitlines():
 for n in ("1975 paper bands", "1974 panel bands"):
     for q in ("one value (paper)", "by crack length"): v, i = W[n, q]; has(f"{v[0]:.0f} & {v[2]:.1f} & {v[3]:.1f} & {i[0]} of {i[1]}")
 y = re.search(r"known misses, fine bands \[(.*?)\]", open("results/short_crack_check.txt").read())[1].split(); has(f"predicted {y[1]}"); has(f"became {y[2]} and {y[3]}")
+g = J("general_dynamics"); a, b, c = (g["panel bands, " + q] for q in ("known", "one value", "by length"))
+has(f"with {a['totals'][0]:.0f} complete misses"); has(f"Independence predicted {a['totals'][1]}"); has(f"limits were {a['totals'][2]} and {a['totals'][3]}"); has(f"gave {b['totals'][2]} to {b['totals'][3]}"); has(f"gave {c['totals'][2]} to {c['totals'][3]}"); has("excess was %.0f to %.0f" % tuple(a["observed_minus_independent"]))
+assert (a["inside"], b["inside"], c["inside"]) == (3, 4, 2)
+h = J("upper_limit_count"); assert h["by length"]["exceeded"] == 0 and h["by length"]["cases"] == 33
+has(f"this happened in {h['one value']['exceeded']} with one value per sequence, by up to {h['one value']['largest']:.1f} cracks")
 for w in ("pipeline", "Beta", "simulat", "hydrogen"): assert w not in re.sub(r"\\bib.*", "", t).replace("simultaneous", ""), w
 print(N, "values agree with the saved results.")

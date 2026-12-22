@@ -1,0 +1,134 @@
+{
+ "panel bands, known": {
+  "totals": [
+   72.0,
+   50.5,
+   71.6,
+   80.1
+  ],
+  "inside": 3,
+  "cases": 8,
+  "observed_minus_independent": [
+   8.4,
+   36.2
+  ],
+  "observed_minus_lower": [
+   -4.7,
+   4.5
+  ],
+  "upper_minus_observed": [
+   2.7,
+   13.1
+  ]
+ },
+ "panel bands, one value": {
+  "totals": [
+   72.0,
+   50.5,
+   65.3,
+   74.0
+  ],
+  "inside": 4,
+  "cases": 8,
+  "observed_minus_independent": [
+   8.4,
+   36.2
+  ],
+  "observed_minus_lower": [
+   -2.0,
+   14.5
+  ],
+  "upper_minus_observed": [
+   -5.9,
+   10.1
+  ]
+ },
+ "panel bands, by length": {
+  "totals": [
+   72.0,
+   50.5,
+   75.2,
+   83.7
+  ],
+  "inside": 2,
+  "cases": 8,
+  "observed_minus_independent": [
+   8.4,
+   36.2
+  ],
+  "observed_minus_lower": [
+   -11.7,
+   0.0
+  ],
+  "upper_minus_observed": [
+   6.4,
+   20.9
+  ]
+ },
+ "weld bands, known": {
+  "totals": [
+   72.0,
+   52.5,
+   71.6,
+   79.2
+  ],
+  "inside": 3,
+  "cases": 8,
+  "observed_minus_independent": [
+   7.1,
+   32.9
+  ],
+  "observed_minus_lower": [
+   -5.4,
+   5.1
+  ],
+  "upper_minus_observed": [
+   1.6,
+   12.2
+  ]
+ },
+ "weld bands, one value": {
+  "totals": [
+   72.0,
+   52.5,
+   68.1,
+   74.9
+  ],
+  "inside": 2,
+  "cases": 8,
+  "observed_minus_independent": [
+   7.1,
+   32.9
+  ],
+  "observed_minus_lower": [
+   -6.3,
+   11.8
+  ],
+  "upper_minus_observed": [
+   -5.4,
+   12.7
+  ]
+ },
+ "weld bands, by length": {
+  "totals": [
+   72.0,
+   52.5,
+   75.5,
+   82.6
+  ],
+  "inside": 2,
+  "cases": 8,
+  "observed_minus_independent": [
+   7.1,
+   32.9
+  ],
+  "observed_minus_lower": [
+   -10.5,
+   0.8
+  ],
+  "upper_minus_observed": [
+   4.7,
+   18.1
+  ]
+ }
+}

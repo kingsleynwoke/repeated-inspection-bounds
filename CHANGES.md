@@ -3,6 +3,7 @@
 ## 22 December 2026: second experiment
 - New Section 6.6 tests the bounds on 311 cracks from an earlier NASA experiment (1974). With known misses, all twelve combinations of method and sequence lie within their limits.
 - With hidden misses, one dependence value for all crack lengths was too low there. Estimating it by crack length removes most of the error. The change was suggested by the 1974 data and is checked on the 1975 data.
+- 116 further cracks from the same report, not used to choose the change, confirm the excess over independence. The change by crack length is slightly too cautious there.
 - The author contribution statement was corrected.
 - The version before this change is on branch `archive-before-1974-test`.
 

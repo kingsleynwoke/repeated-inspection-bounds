@@ -9,7 +9,7 @@ All examples and figures use the measured crack records of Rummel et al. (1975),
 ## Contents
 - `manuscript/`: LaTeX source, references, figures and PDF.
 - `source/`: crack records read from the NASA scan, with page numbers and panel groups.
-- `data_1974/`: results of every operator for 328 predicted cracks read from the 1974 NASA report (`hits.csv`, 1 = found), crack sizes and panels (`cracks.py`), and the reading programs. These need images of the report pages, which are not included.
+- `data_1974/`: results of every operator for 328 predicted cracks read from the 1974 NASA report (`hits.csv`, 1 = found), crack sizes and panels (`cracks.py`), the 116 further cracks from Tables 16 and 17 (`hits_gd.csv`), and the reading programs. These need images of the report pages, which are not included.
 - `loo/`: earlier transcription of the records, used as a cross-check, and the bound formulas.
 - `results/`: saved numbers used in the manuscript.
 - `original/`: theory functions and their checks. The checks use random or chosen test inputs only to compare formulas with brute force.
@@ -25,6 +25,8 @@ python bootstrap_examples.py      # sampling uncertainty of Table 3
 python known_miss_1974.py       # second experiment, known misses (a few minutes)
 python size_dependent_test.py   # Table 2, dependence by crack length (several minutes)
 python short_crack_check.py     # finer length bands
+python general_dynamics_test.py # check on 116 further cracks
+python upper_limit_count.py     # how often misses exceed the upper limit
 python plot.py                    # Figure 3
 python check_revision.py          # manuscript numbers against results
 python independent_check.py       # separate implementation of bounds and data analysis
