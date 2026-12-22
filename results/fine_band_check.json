@@ -1,0 +1,170 @@
+{
+ "1974, all, known": {
+  "totals": [
+   72.0,
+   58.4,
+   73.7,
+   79.8
+  ],
+  "excess": [
+   -4.2,
+   29.1
+  ],
+  "above_upper": 0,
+  "cases": 8
+ },
+ "1974, all, one value": {
+  "totals": [
+   72.0,
+   58.4,
+   73.5,
+   80.6
+  ],
+  "excess": [
+   -4.2,
+   29.1
+  ],
+  "above_upper": 1,
+  "cases": 8
+ },
+ "1974, all, by length": {
+  "totals": [
+   72.0,
+   58.4,
+   73.9,
+   80.1
+  ],
+  "excess": [
+   -4.2,
+   29.1
+  ],
+  "above_upper": 2,
+  "cases": 8
+ },
+ "1974, without X-ray, known": {
+  "totals": [
+   16.0,
+   9.8,
+   18.1,
+   21.0
+  ],
+  "excess": [
+   -8.8,
+   20.8
+  ],
+  "above_upper": 0,
+  "cases": 6
+ },
+ "1974, without X-ray, one value": {
+  "totals": [
+   16.0,
+   9.8,
+   17.2,
+   21.0
+  ],
+  "excess": [
+   -8.8,
+   20.8
+  ],
+  "above_upper": 1,
+  "cases": 6
+ },
+ "1974, without X-ray, by length": {
+  "totals": [
+   16.0,
+   9.8,
+   17.3,
+   20.5
+  ],
+  "excess": [
+   -8.8,
+   20.8
+  ],
+  "above_upper": 2,
+  "cases": 6
+ },
+ "1973, all, known": {
+  "totals": [
+   73.0,
+   81.0,
+   84.5,
+   86.7
+  ],
+  "excess": [
+   -16.4,
+   -3.0
+  ],
+  "above_upper": 0,
+  "cases": 8
+ },
+ "1973, all, one value": {
+  "totals": [
+   73.0,
+   81.0,
+   82.1,
+   83.5
+  ],
+  "excess": [
+   -16.4,
+   -3.0
+  ],
+  "above_upper": 2,
+  "cases": 8
+ },
+ "1973, all, by length": {
+  "totals": [
+   73.0,
+   81.0,
+   85.9,
+   88.3
+  ],
+  "excess": [
+   -16.4,
+   -3.0
+  ],
+  "above_upper": 0,
+  "cases": 8
+ },
+ "1973, without X-ray, known": {
+  "totals": [
+   16.0,
+   14.6,
+   18.0,
+   20.2
+  ],
+  "excess": [
+   -3.7,
+   5.3
+  ],
+  "above_upper": 0,
+  "cases": 6
+ },
+ "1973, without X-ray, one value": {
+  "totals": [
+   16.0,
+   14.6,
+   15.7,
+   17.1
+  ],
+  "excess": [
+   -3.7,
+   5.3
+  ],
+  "above_upper": 2,
+  "cases": 6
+ },
+ "1973, without X-ray, by length": {
+  "totals": [
+   16.0,
+   14.6,
+   19.0,
+   21.3
+  ],
+  "excess": [
+   -3.7,
+   5.3
+  ],
+  "above_upper": 0,
+  "cases": 6
+ }
+}

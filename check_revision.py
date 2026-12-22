@@ -32,7 +32,17 @@ y = re.search(r"known misses, fine bands \[(.*?)\]", open("results/short_crack_c
 g = J("general_dynamics"); a, b, c = (g["panel bands, " + q] for q in ("known", "one value", "by length"))
 has(f"with {a['totals'][0]:.0f} complete misses"); has(f"Independence predicted {a['totals'][1]}"); has(f"limits were {a['totals'][2]} and {a['totals'][3]}"); has(f"gave {b['totals'][2]} to {b['totals'][3]}"); has(f"gave {c['totals'][2]} to {c['totals'][3]}"); has("excess was %.0f to %.0f" % tuple(a["observed_minus_independent"]))
 assert (a["inside"], b["inside"], c["inside"]) == (3, 4, 2)
-h = J("upper_limit_count"); assert h["by length"]["exceeded"] == 0 and h["by length"]["cases"] == 33
+h = J("upper_limit_count"); assert h["by length"]["exceeded"] == 0 and h["by length"]["cases"] == 41
 has(f"this happened in {h['one value']['exceeded']} with one value per sequence, by up to {h['one value']['largest']:.1f} cracks")
+assert (h["one value, finer bands"]["exceeded"], h["by length, finer bands"]["exceeded"]) == (17, 2) and h["by length, finer bands"]["largest"] < 0.65; has("it happened in 17 and in two, the latter by at most 0.6 cracks")
+c = J("convair"); o, v, l = (c[f"panel bands, {k}"] for k in ("known", "one value", "by length"))
+has(f"there were {o['without_xray'][0]:.0f} complete misses, and independence predicted {o['without_xray'][1]:.1f}")
+has(f"One value per sequence gave {v['without_xray'][2]:.1f} to {v['without_xray'][3]:.1f}"); has(f"gave {l['without_xray'][2]:.1f} to {l['without_xray'][3]:.1f}. With the finer division independence predicted {J('fine_band_check')['1973, without X-ray, known']['totals'][1]}")
+has(f"& one value & 16 & {v['without_xray'][2]:.1f} & {v['without_xray'][3]:.1f} & {v['inside_without_xray']} of 6"); has(f"& by length & 16 & {l['without_xray'][2]:.1f} & {l['without_xray'][3]:.1f} & {l['inside_without_xray']} of 6")
+has(f"independence predicted {J('fine_band_check')['1974, all, known']['totals'][1]} and the 95")
+w = J("two_laboratories"); assert w["matched"] == 110 and w["panel bands PUE"]["both"] == 7
+has(f"{w['panel bands PUE']['both_if_unrelated']:.1f} would be expected with the original bands and {w['fine bands PUE']['both_if_unrelated']:.1f} with the finer")
+x = J("six_inspections"); a, b, e, f = (x[f"{k}, all"] for k in ("panel bands, from 1974", "panel bands, from 1973", "fine bands, from 1974", "fine bands, from 1973"))
+has(f"limits of {a[2]:.1f} and {a[3]:.1f} for six"); has(f"gave {b[2]:.1f} and {b[3]:.1f}. Independence predicted {a[1]:.1f} and {b[1]:.1f}"); has(f"predicted {e[1]:.1f} and {f[1]:.1f}, and the limits of {e[2]:.1f} to {e[3]:.1f} and {f[2]:.1f} to {f[3]:.1f}")
 for w in ("pipeline", "Beta", "simulat", "hydrogen"): assert w not in re.sub(r"\\bib.*", "", t).replace("simultaneous", ""), w
 print(N, "values agree with the saved results.")

@@ -1,12 +1,22 @@
 {
  "one value": {
-  "cases": 33,
-  "exceeded": 16,
+  "cases": 41,
+  "exceeded": 19,
   "largest": 21.5
  },
  "by length": {
-  "cases": 33,
+  "cases": 41,
   "exceeded": 0,
   "largest": -0.01
+ },
+ "one value, finer bands": {
+  "cases": 41,
+  "exceeded": 17,
+  "largest": 14.85
+ },
+ "by length, finer bands": {
+  "cases": 41,
+  "exceeded": 2,
+  "largest": 0.64
  }
 }

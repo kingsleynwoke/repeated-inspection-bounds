@@ -3,7 +3,9 @@
 ## 22 December 2026: second experiment
 - New Section 6.6 tests the bounds on 311 cracks from an earlier NASA experiment (1974). With known misses, all twelve combinations of method and sequence lie within their limits.
 - With hidden misses, one dependence value for all crack lengths was too low there. Estimating it by crack length removes most of the error. The change was suggested by the 1974 data and is checked on the 1975 data.
-- 116 further cracks from the same report, not used to choose the change, confirm the excess over independence. The change by crack length is slightly too cautious there.
+- 116 further cracks from the same report, not used to choose the change. With the original length bands they show an excess over independence; with finer bands the excess is no longer clear (95% range -4 to 29). An earlier version said that they confirm the excess, which was too strong. The change by crack length is slightly too cautious there.
+- The same cracks as inspected by General Dynamics Convair (NASA CR-128946, 1973), a second laboratory, and the first check of the bounds for more than three inspections.
+- Over all 41 cases the misses exceed the upper limit in 19 with one dependence value and in none by crack length (17 and 2 with finer bands).
 - The author contribution statement was corrected.
 - The version before this change is on branch `archive-before-1974-test`.
 

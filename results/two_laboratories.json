@@ -1,0 +1,83 @@
+{
+ "matched": 110,
+ "panel bands P": {
+  "missed_1974": 4,
+  "missed_1973": 3,
+  "both": 1,
+  "both_if_unrelated": 0.39,
+  "p": 0.34483,
+  "six_independent": 0.016
+ },
+ "panel bands U": {
+  "missed_1974": 6,
+  "missed_1973": 9,
+  "both": 4,
+  "both_if_unrelated": 1.55,
+  "p": 0.02535,
+  "six_independent": 0.017
+ },
+ "panel bands E": {
+  "missed_1974": 6,
+  "missed_1973": 3,
+  "both": 2,
+  "both_if_unrelated": 0.48,
+  "p": 0.0567,
+  "six_independent": 0.001
+ },
+ "panel bands X": {
+  "missed_1974": 53,
+  "missed_1973": 55,
+  "both": 45,
+  "both_if_unrelated": 44.52,
+  "p": 0.43668,
+  "six_independent": 41.342
+ },
+ "panel bands PUE": {
+  "missed_1974": 16,
+  "missed_1973": 15,
+  "both": 7,
+  "both_if_unrelated": 2.42,
+  "p": 0.015,
+  "six_independent": 0.034
+ },
+ "fine bands P": {
+  "missed_1974": 4,
+  "missed_1973": 3,
+  "both": 1,
+  "both_if_unrelated": 1.44,
+  "p": 1.0,
+  "six_independent": 0.597
+ },
+ "fine bands U": {
+  "missed_1974": 6,
+  "missed_1973": 9,
+  "both": 4,
+  "both_if_unrelated": 3.72,
+  "p": 0.60682,
+  "six_independent": 1.921
+ },
+ "fine bands E": {
+  "missed_1974": 6,
+  "missed_1973": 3,
+  "both": 2,
+  "both_if_unrelated": 2.0,
+  "p": 1.0,
+  "six_independent": 0.889
+ },
+ "fine bands X": {
+  "missed_1974": 53,
+  "missed_1973": 55,
+  "both": 45,
+  "both_if_unrelated": 44.58,
+  "p": 0.48333,
+  "six_independent": 41.838
+ },
+ "fine bands PUE": {
+  "missed_1974": 16,
+  "missed_1973": 15,
+  "both": 7,
+  "both_if_unrelated": 7.17,
+  "p": 0.77696,
+  "six_independent": 3.407
+ }
+}
