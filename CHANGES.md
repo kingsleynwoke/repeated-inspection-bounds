@@ -5,6 +5,7 @@
 - With hidden misses, one dependence value for all crack lengths was too low there. Estimating it by crack length removes most of the error. The change was suggested by the 1974 data and is checked on the 1975 data.
 - 116 further cracks from the same report, not used to choose the change. With the original length bands they show an excess over independence; with finer bands the excess is no longer clear (95% range -4 to 29). An earlier version said that they confirm the excess, which was too strong. The change by crack length is slightly too cautious there.
 - The same cracks as inspected by General Dynamics Convair (NASA CR-128946, 1973), a second laboratory, and the first check of the bounds for more than three inspections.
+- The main 1974 panels as inspected once by the second laboratory. It missed 28 of the 46 crack and method cases that all three operators of the first laboratory had missed (61%), and 3.5% of the others. Length explains most of this agreement.
 - Over all 41 cases the misses exceed the upper limit in 19 with one dependence value and in none by crack length (17 and 2 with finer bands).
 - The author contribution statement was corrected.
 - The version before this change is on branch `archive-before-1974-test`.

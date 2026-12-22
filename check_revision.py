@@ -44,5 +44,11 @@ w = J("two_laboratories"); assert w["matched"] == 110 and w["panel bands PUE"]["
 has(f"{w['panel bands PUE']['both_if_unrelated']:.1f} would be expected with the original bands and {w['fine bands PUE']['both_if_unrelated']:.1f} with the finer")
 x = J("six_inspections"); a, b, e, f = (x[f"{k}, all"] for k in ("panel bands, from 1974", "panel bands, from 1973", "fine bands, from 1974", "fine bands, from 1973"))
 has(f"limits of {a[2]:.1f} and {a[3]:.1f} for six"); has(f"gave {b[2]:.1f} and {b[3]:.1f}. Independence predicted {a[1]:.1f} and {b[1]:.1f}"); has(f"predicted {e[1]:.1f} and {f[1]:.1f}, and the limits of {e[2]:.1f} to {e[3]:.1f} and {f[2]:.1f} to {f[3]:.1f}")
+y = J("fourth_inspection"); z = J("fourth_inspection_check"); a, b, m = y["original bands, P+U+E"], y["finer bands, P+U+E"], z["main"]
+assert y["cracks"] == m["cracks"] == 266 and len(y["panels_left_out"]) == 11 and (z["totals_equal"], z["totals_different"]) == (22, 6) and a["missed_by_all_four"] == m["also_by_convair"]
+has(f"there were {m['missed_by_three']} cases in which"); has(f"again in {m['also_by_convair']} of them ({100*m['also_by_convair']/m['missed_by_three']:.0f}\\%), but in only {m['rest_missed']} of the remaining {m['rest']} cases ({100*m['rest_missed']/m['rest']:.1f}\\%)")
+has(f"{a['expected_if_unrelated_within_band']} common misses would be expected with the original bands and {b['expected_if_unrelated_within_band']} with the finer"); has("excess are %.1f to %.1f and %.1f to %.1f" % (*a["excess_over_unrelated_ci"], *b["excess_over_unrelated_ci"]))
+q, r = z["uniquely linked panels"], z["all panels, linked cracks"]; has(f"It is {q['also_by_convair']} of {q['missed_by_three']} for the panels"); has(f"and {r['also_by_convair']} of {r['missed_by_three']} for all linked")
+has(f"Independence gives {a['independent_four']}, and the limits of {a['lower_four']} and {a['upper_four']} contain"); has(f"independence gives {b['independent_four']}, and the limits of {b['lower_four']} to {b['upper_four']} are")
 for w in ("pipeline", "Beta", "simulat", "hydrogen"): assert w not in re.sub(r"\\bib.*", "", t).replace("simultaneous", ""), w
 print(N, "values agree with the saved results.")

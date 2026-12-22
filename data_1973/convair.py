@@ -1,4 +1,4 @@
-"""Table 5.3-2 of Anderson, Anderson, DeLacy and Stewart (1973), NASA CR-128946: crack length (mm, inch) and hits.
+"""Table 5.3-2 of R. T. Anderson, T. J. DeLacy and R. C. Stewart (1973), NASA CR-128946: crack length (mm, inch) and hits.
 Marks per evaluation in the printed order E P X U, typed from the scan by eye."""
 A='1101 1101 1101'; T='1101 1101 1111'; F='1111 1111 1111'; O='0000 0000 0000'
 ROWS=[l.split(None,3) for l in f"""A-2-1 1.72 .068 1101 1100 1101

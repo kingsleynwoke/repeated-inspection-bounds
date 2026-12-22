@@ -1,0 +1,40 @@
+{
+ "totals_equal": 22,
+ "totals_different": 6,
+ "main": {
+  "cracks": 266,
+  "missed_by_three": 46,
+  "also_by_convair": 28,
+  "rest_missed": 26,
+  "rest": 752,
+  "unrelated": 6.6,
+  "unrelated_fine": 20.6
+ },
+ "uniquely linked panels": {
+  "cracks": 182,
+  "missed_by_three": 38,
+  "also_by_convair": 20,
+  "rest_missed": 22,
+  "rest": 508,
+  "unrelated": 5.2,
+  "unrelated_fine": 12.6
+ },
+ "all panels, linked cracks": {
+  "cracks": 293,
+  "missed_by_three": 47,
+  "also_by_convair": 28,
+  "rest_missed": 38,
+  "rest": 832,
+  "unrelated": 8.0,
+  "unrelated_fine": 20.1
+ },
+ "all panels, unlinked counted as missed": {
+  "cracks": 311,
+  "missed_by_three": 65,
+  "also_by_convair": 46,
+  "rest_missed": 74,
+  "rest": 868,
+  "unrelated": 14.0,
+  "unrelated_fine": 37.5
+ }
+}
