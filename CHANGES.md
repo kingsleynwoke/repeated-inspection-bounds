@@ -1,6 +1,6 @@
 # Paper 03: what changed in this copy (22 December 2026)
 
-The original folder `03_repeated-inspection-bounds` is untouched. Nothing has been submitted. This is the `version-2` branch; `main` holds the earlier version.
+The folder `03_repeated-inspection-bounds` now holds this version. Nothing has been submitted. This is the `version-2` branch; `main` holds the earlier version.
 
 ## Main changes
 1. **Growth law.** Section 7 no longer uses paper 01's law. It uses the published fatigue design curves of ASME B31.12 Code Case 220 for pipelines (San Marchi et al. 2024, read in full). A first draft of this revision labelled the curve Code Case 2938, which is the vessel rule without the pressure correction, and left out the lower limit given by growth in air. All cases were rerun.
