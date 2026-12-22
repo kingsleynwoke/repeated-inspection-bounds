@@ -1,4 +1,4 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{1}
 
 \bibitem{Shook2008}
 B.~D. Shook, H.~R. Millwater, M.~P. Enright, S.~J. Hudak, and W.~L. Francis.
@@ -43,46 +43,9 @@ Holger Dette and Kirsten Schorning.
 \newblock Complete classes of designs for nonlinear regression models and principal representations of moment spaces.
 \newblock {\em The Annals of Statistics}, 41(3):1260--1267, 2013.
 
-\bibitem{NwokebirinwaPaper3}
-K.~C. Nwokebirinwa and D.~Peschka.
-\newblock Minimum inspection counts under rolling annual risk limits for hydrogen pipelines.
-\newblock Companion manuscript; code available at \url{https://github.com/kingsleynwoke/hydrogen-inspection-windows}, 2026.
-
 \bibitem{Hong2011}
 Y.~Hong.
 \newblock On computing the distribution function for the sum of independent and non-identical random indicators.
 \newblock Technical Report 11-2, Department of Statistics, Virginia Tech, 2011.
-
-\bibitem{SanMarchi2024}
-C.~San~Marchi, J.~A. Ronevich, P.~Bortot, M.~Ortolani, K.~Xu, and M.~Rana.
-\newblock Technical basis for fatigue crack growth rules in gaseous hydrogen for {ASME B31.12} {Code Case} 220 and for revision of {ASME VIII-3} {Code Case} 2938-1.
-\newblock In {\em Proceedings of the ASME Pressure Vessels and Piping Conference}, 2024.
-\newblock Paper PVP2024-122529, \url{https://www.osti.gov/servlets/purl/2587558}.
-
-\bibitem{NewmanRaju1979}
-J.~C. Newman, Jr. and I.~S. Raju.
-\newblock Analyses of surface cracks in finite plates under tension or bending loads.
-\newblock Technical Report NASA TP-1578, NASA Langley Research Center, 1979.
-
-\bibitem{KiefnerZelenak2002}
-J.~F. Kiefner and P.~A. Zelenak.
-\newblock Comparison of the accuracy of nine methods for determining the remaining strength of corroded pipe.
-\newblock Technical report, Kiefner and Associates, Inc., 2002.
-\newblock \url{https://primis.phmsa.dot.gov/rd/FileGet/323/Projno89_FinalRpt_11_Section_8_KiefnerRpt.pdf}.
-
-\bibitem{Wijnen2025}
-J.~Wijnen, J.~Parker, M.~Gagliano, and E.~Mart{\'\i}nez-Pa{\~n}eda.
-\newblock Virtual failure assessment diagrams for hydrogen transmission pipelines.
-\newblock {\em International Journal of Hydrogen Energy}, 149:149984, 2025.
-
-\bibitem{Fajuyigbe2021}
-A.~Fajuyigbe and F.~Brennan.
-\newblock Fitness-for-purpose assessment of cracked offshore wind turbine monopile.
-\newblock {\em Marine Structures}, 77:102965, 2021.
-
-\bibitem{ROSEN2021}
-{ROSEN Swiss AG}.
-\newblock {RoCD EMAT-C} service: in-line high resolution axial crack detection and sizing, performance specification.
-\newblock Document RoCD-EMAT-C\_SF\_EN\_21.1.1\_US, 2021.
 
 \end{thebibliography}
