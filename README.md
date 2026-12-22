@@ -1,8 +1,8 @@
 # Repeated inspections and bounds on failure probability
 
-> **Version 2, work in progress.** See `CHANGES.md`. The earlier version is on the `main` branch.
+> Corrected version of December 2026. See `CHANGES.md` for what changed. The earlier version is kept on the `archive-old-version` branch.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/repeated-inspection-bounds/blob/version-2/notebooks/colab_runner.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/repeated-inspection-bounds/blob/main/notebooks/colab_runner.ipynb)
 
 Computational companion to **What repeated inspections reveal about missed flaws and the bounds on failure probability** (K.C. Nwokebirinwa & D. Peschka).
 
