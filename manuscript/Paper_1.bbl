@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{Shook2008}
 B.~D. Shook, H.~R. Millwater, M.~P. Enright, S.~J. Hudak, and W.~L. Francis.
@@ -42,6 +42,12 @@ A.~Pinkus and J.~M. Quesada.
 Holger Dette and Kirsten Schorning.
 \newblock Complete classes of designs for nonlinear regression models and principal representations of moment spaces.
 \newblock {\em The Annals of Statistics}, 41(3):1260--1267, 2013.
+
+\bibitem{Rummel1974}
+W.~D. Rummel, P.~H. Todd, Jr., S.~A. Frecska, and R.~A. Rathke.
+\newblock The detection of fatigue cracks by nondestructive testing methods.
+\newblock Technical Report NASA CR-2369, Martin Marietta Aerospace, for NASA, 1974.
+\newblock \url{https://ntrs.nasa.gov/citations/19740009172}.
 
 \bibitem{Hong2011}
 Y.~Hong.

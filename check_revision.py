@@ -16,5 +16,18 @@ for v in V.values(): assert v["lo310"] >= v["lo210"] >= v["ind10"] and v["up310"
 z = pd.read_csv("source/panel_predictions.csv"); c = z[["independent", "lower", "upper"]].sum(); has(f"{z.all_missed.sum()} &".replace(" &", "&") if False else f"All &{z.all_missed.sum()}&{c.iloc[0]:.2f}&{c.iloc[1]:.2f}&{c.iloc[2]:.2f}&{z.projected.sum()}")
 for k in ("smooth_linear", "smooth_quadratic"): has(f"{s[k]:.2f}"); has("%.1f to %.1f" % tuple(s["excess_ci95"][k])); has(f"{s['brier'][k]:.5f}")
 has("%.1f to %.1f" % tuple(u["observed_minus_independent"])); a = u["upper_minus_observed"]; has(f"${a[0]:.1f}$ to ${a[1]:.1f}$")
+# second experiment (1974)
+k = J("known_miss_1974"); has(f"{k['observations']:,} observations on 311 cracks in {k['panels']} panels"); a = k["totals"]
+has(f"missed the crack in {a[0]:.0f} observations. Independence predicted {a[1]}, and the fitted limits were {a[2]} and {a[3]}"); assert k["inside"] == 12
+has("%d to %d for observed minus independent" % tuple(int(v + .5) for v in k["observed_minus_independent"])); has(f"{k['misses_short']} of the 700 complete misses")
+M = [q for q in k["nu2_short"] if " X" not in q]
+for d, w in (("nu2_short", "shorter than 0.10~in"), ("nu2_long", "for longer ones")): y = [k[d][q] for q in M]; has(f"{min(y):.2f} to {max(y):.2f}"); has(w)
+assert all(k["short_minus_long_95"][q][0] > 0 for q in M)
+z = open("results/size_dependent_test.txt").read(); W = {}
+for l in z.splitlines():
+    if "inside" in l: W[tuple(v.strip() for v in l.split("|")[:2])] = ([float(v) for v in re.search(r"\[(.*?)\]", l)[1].split()], re.search(r"inside (\d+) of (\d+)", l).groups())
+for n in ("1975 paper bands", "1974 panel bands"):
+    for q in ("one value (paper)", "by crack length"): v, i = W[n, q]; has(f"{v[0]:.0f} & {v[2]:.1f} & {v[3]:.1f} & {i[0]} of {i[1]}")
+y = re.search(r"known misses, fine bands \[(.*?)\]", open("results/short_crack_check.txt").read())[1].split(); has(f"predicted {y[1]}"); has(f"became {y[2]} and {y[3]}")
 for w in ("pipeline", "Beta", "simulat", "hydrogen"): assert w not in re.sub(r"\\bib.*", "", t).replace("simultaneous", ""), w
 print(N, "values agree with the saved results.")

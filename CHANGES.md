@@ -1,5 +1,11 @@
 # Changes
 
+## 22 December 2026: second experiment
+- New Section 6.6 tests the bounds on 311 cracks from an earlier NASA experiment (1974). With known misses, all twelve combinations of method and sequence lie within their limits.
+- With hidden misses, one dependence value for all crack lengths was too low there. Estimating it by crack length removes most of the error. The change was suggested by the 1974 data and is checked on the 1975 data.
+- The author contribution statement was corrected.
+- The version before this change is on branch `archive-before-1974-test`.
+
 ## 22 December 2026: assumed values removed
 - The simulated pipeline section, its tables and its programs are gone. It depended on assumed detection probabilities, an assumed level of dependence and assumed material distributions.
 - Figures 1 and 2 used chosen populations. They now use the measured records of Rummel et al. (1975).

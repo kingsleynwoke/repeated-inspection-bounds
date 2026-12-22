@@ -1,0 +1,8 @@
+1975 paper bands | one value (paper) | observed, independent, lower, upper [138.   52.  106.6 138.4] | inside 5 of 13 | observed-lower [ 9.9 45.5] upper-observed [-14.1  18.4]
+1975 paper bands | by crack length | observed, independent, lower, upper [138.   52.  137.5 168.8] | inside 6 of 13 | observed-lower [-17.9   3.2] upper-observed [21.  48.8]
+1975 wide bands | one value (paper) | observed, independent, lower, upper [138.   41.5 103.4 138.8] | inside 6 of 13 | observed-lower [16.1 51.2] upper-observed [-12.3  15.4]
+1975 wide bands | by crack length | observed, independent, lower, upper [138.   41.5 127.3 165.8] | inside 10 of 13 | observed-lower [-6.5 12.6] upper-observed [20.1 44.8]
+1974 panel bands | one value (paper) | observed, independent, lower, upper [700.  407.5 553.6 623.4] | inside 3 of 12 | observed-lower [ 92.  207.4] upper-observed [-121.9  -33.2]
+1974 panel bands | by crack length | observed, independent, lower, upper [700.  407.5 658.5 766.4] | inside 11 of 12 | observed-lower [10.1 46.6] upper-observed [55.4 96.9]
+1974 weld bands | one value (paper) | observed, independent, lower, upper [700.  435.2 570.3 629.8] | inside 4 of 12 | observed-lower [ 86.  188.5] upper-observed [-115.9  -33.5]
+1974 weld bands | by crack length | observed, independent, lower, upper [700.  435.2 657.9 760.4] | inside 12 of 12 | observed-lower [14.  47.7] upper-observed [49.6 86.9]
