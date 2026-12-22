@@ -122,7 +122,13 @@ def fad_margin(a, c, Kmat, sy):
     su = sy * SMTS_RATIO
     mu = np.minimum(0.001 * E_MPA / sy, 0.6)
     Lmax = (sy + su) / (2.0 * sy)
-    return np.minimum(((1.0 + 0.5 * (Lr ** 2)) ** (-0.5)) * (0.3 + 0.7 * np.exp(-mu * (Lr ** 6))) - Kr, (Lmax - Lr) / Lmax)
+    # Above Lr = 1 the standard continues as f(1) Lr^((N-1)/(2N)), N = 0.3 (1 - sy/su). In the cases here every flaw
+    # that gets there has Kr far above f(1) and has already failed, so this branch does not change any failure time.
+    N = 0.3 * (1.0 - 1.0 / SMTS_RATIO)
+    L1 = np.minimum(Lr, 1.0)
+    f = ((1.0 + 0.5 * (L1 ** 2)) ** (-0.5)) * (0.3 + 0.7 * np.exp(-mu * (L1 ** 6)))
+    f = f * np.maximum(Lr, 1.0) ** ((N - 1.0) / (2.0 * N))
+    return np.minimum(f - Kr, (Lmax - Lr) / Lmax)
 
 
 def sim_chunk(args):
